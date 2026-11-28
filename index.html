@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenTag LLC — Electrical Contracting | Your Power. Approved.</title>
+<meta name="description" content="GreenTag LLC is a licensed electrical and energy contractor delivering electrical work, solar, battery backup, EV charging, and commercial energy solutions. First Time. Every Time.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --green:#8CC63F;
+  --green-bright:#9EDB4A;
+  --green-deep:#5F9421;
+  --green-glow:rgba(140,198,63,.35);
+  --ink:#101315;
+  --ink-2:#171B1E;
+  --ink-3:#1F2529;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(16,19,21,.1);
+  --paper:#F4F6F2;
+  --paper-2:#FFFFFF;
+  --gray:#8A9299;
+  --gray-dark:#5A6268;
+  --mono:'JetBrains Mono',monospace;
+  --head:'Archivo',sans-serif;
+  --body:'Manrope',sans-serif;
+  --rad:14px;
+  --shadow:0 20px 50px -20px rgba(16,19,21,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--body);background:var(--ink);color:#EDF1EA;line-height:1.6;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{position:relative}
+
+/* ---------- utility ---------- */
+.kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green);display:inline-flex;align-items:center;gap:10px;margin-bottom:18px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--green)}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.06;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+.sub{color:var(--gray);font-size:1.08rem;max-width:640px;margin-top:16px}
+.light .sub{color:var(--gray-dark)}
+.light{background:var(--paper);color:var(--ink)}
+.light .kicker{color:var(--green-deep)}
+.center{text-align:center}
+.center .sub{margin-left:auto;margin-right:auto}
+.center .kicker::before{display:none}
+.center .kicker::after{display:none}
+
+/* blueprint grid backdrop */
+.bp::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(140,198,63,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(140,198,63,.05) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 75%)}
+.bp-light::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(16,19,21,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(16,19,21,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 15%,#000 25%,transparent 72%)}
+
+/* reveal animations */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.rv.on{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}.rv-d4{transition-delay:.32s}.rv-d5{transition-delay:.4s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);font-weight:700;font-size:1rem;letter-spacing:.02em;padding:16px 30px;border-radius:10px;border:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn-g{background:linear-gradient(135deg,var(--green-bright),var(--green));color:#0E1408;box-shadow:0 10px 30px -8px var(--green-glow)}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 16px 40px -8px var(--green-glow)}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.28)}
+.btn-o:hover{border-color:var(--green);color:var(--green);transform:translateY(-3px)}
+.btn-od{background:transparent;color:var(--ink);border:1.5px solid rgba(16,19,21,.25)}
+.btn-od:hover{border-color:var(--green-deep);color:var(--green-deep);transform:translateY(-3px)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* status chips */
+.chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 13px;border-radius:100px;font-weight:500}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip-ok{color:var(--green);background:rgba(140,198,63,.12);border:1px solid rgba(140,198,63,.3)}
+.chip-ok::before{box-shadow:0 0 8px var(--green)}
+.chip-rev{color:#E8B93B;background:rgba(232,185,59,.1);border:1px solid rgba(232,185,59,.3)}
+.chip-plan{color:#6FB6E8;background:rgba(111,182,232,.1);border:1px solid rgba(111,182,232,.3)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s,box-shadow .35s,border-color .35s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(14,17,19,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line);box-shadow:0 10px 30px -15px rgba(0,0,0,.6)}
+.nav-in{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:82px}
+.logo{display:flex;align-items:center;gap:13px}
+.logo-img{height:auto;width:200px;margin:0;filter:drop-shadow(0 0 20px rgba(140,198,63,.25));object-fit:contain}
+footer .logo-img{height:auto;width:min(280px,92%);margin:0 0 10px;object-fit:contain}
+.logo svg{width:46px;height:46px;flex-shrink:0}
+.logo-txt{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-family:var(--head);font-weight:900;font-style:italic;font-size:1.55rem;letter-spacing:-.01em}
+.logo-name b{color:var(--green);font-weight:900}
+.logo-name span{color:#fff}
+.logo-name em{font-style:normal;font-size:.62rem;color:var(--gray);vertical-align:super;margin-left:4px;font-family:var(--mono);letter-spacing:.1em}
+.logo-sub{font-family:var(--mono);font-size:.56rem;letter-spacing:.34em;color:var(--gray);text-transform:uppercase;margin-top:5px;border-top:2.5px solid var(--green);padding-top:4px;position:relative}.logo-sub::after{content:"";position:absolute;right:-21px;top:-8px;width:18px;height:13px;background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 16%22><path d=%22M0 8h7%22 stroke=%22%238CC63F%22 stroke-width=%223%22/><rect x=%226%22 y=%222.5%22 width=%228.5%22 height=%2211%22 rx=%223%22 fill=%22%238CC63F%22/><path d=%22M14.5 5.5h7M14.5 10.5h7%22 stroke=%22%238CC63F%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/></svg>') no-repeat center/contain}
+.nav-links{display:flex;gap:34px;align-items:center;list-style:none}
+.nav-links a{font-size:.92rem;font-weight:600;color:#C9CFC6;transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--green)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--green);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:12px 22px;font-size:.9rem}
+.burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;position:relative;z-index:102}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px auto;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.m-menu{display:none;position:fixed;inset:0;background:rgba(14,17,19,.98);backdrop-filter:blur(10px);z-index:101;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.m-menu.open{display:flex}
+.m-menu a{font-family:var(--head);font-size:1.6rem;font-weight:700;padding:12px;color:#fff}
+.m-menu a:active,.m-menu a:hover{color:var(--green)}
+
+/* dropdown menus */
+.nav-links>li{position:relative}
+.dd-menu{position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,8px);background:rgba(18,22,25,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:250px;opacity:0;visibility:hidden;transition:.25s;box-shadow:0 24px 50px -18px rgba(0,0,0,.7);list-style:none;z-index:110}
+.dd-menu::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+.dd:hover .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dd-menu li a{display:block;padding:10px 14px;border-radius:9px;font-size:.88rem;font-weight:600;color:#C9CFC6;white-space:nowrap}
+.dd-menu li a:hover{background:rgba(140,198,63,.1);color:var(--green)}
+.dd-menu li a::after{display:none}
+.dd-menu .soon{font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#E8B93B;background:rgba(232,185,59,.12);border:1px solid rgba(232,185,59,.3);padding:2px 8px;border-radius:100px;margin-left:8px;vertical-align:middle}
+.dd-wide .dd-menu{min-width:520px;display:grid;grid-template-columns:1fr 1fr;column-gap:4px}
+.dd:hover .dd-menu{display:grid}
+.dd:not(.dd-wide):hover .dd-menu{display:block}
+/* mobile accordion */
+.m-group{width:min(320px,86vw)}
+.m-group>button{width:100%;background:none;border:none;font-family:var(--head);font-size:1.4rem;font-weight:700;color:#fff;padding:12px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px}
+.m-group>button::after{content:"▾";font-size:.75em;transition:transform .25s}
+.m-group.open>button::after{transform:rotate(180deg)}
+.m-group>button:active{color:var(--green)}
+.m-sub{display:none;flex-direction:column;align-items:center;padding-bottom:8px}
+.m-group.open .m-sub{display:flex}
+.m-menu .m-sub a{font-family:var(--body);font-size:1rem;font-weight:600;color:#B9C2B4;padding:8px}
+.m-menu{overflow-y:auto;padding:100px 0 40px;justify-content:flex-start}
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:140px 0 0;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,16,18,.96) 22%,rgba(13,16,18,.82) 48%,rgba(13,16,18,.45) 100%),linear-gradient(to top,var(--ink) 0%,transparent 32%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);border:1px solid rgba(140,198,63,.4);background:rgba(140,198,63,.08);padding:9px 18px;border-radius:100px;margin-bottom:28px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--green-glow)}50%{box-shadow:0 0 0 8px transparent}}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:900;max-width:820px}
+.hero h1 .ap{color:var(--green);position:relative;display:inline-block}
+.hero h1 .ap::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:.14em;background:var(--green);opacity:.28;border-radius:4px}
+.hero p{font-size:clamp(1.02rem,1.5vw,1.22rem);color:#B9C2B4;max-width:600px;margin:26px 0 38px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+.trustbar{margin-top:64px;padding:22px 0 26px;border-top:1px solid var(--line);display:flex;gap:14px 36px;flex-wrap:wrap;align-items:center}
+.trustbar span{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#97A192;display:inline-flex;align-items:center;gap:9px}
+.trustbar span::before{content:"✓";color:var(--green);font-weight:700}
+/* hero approval stamp */
+.stamp{position:absolute;right:6%;top:24%;z-index:2;width:190px;height:190px;animation:stampFloat 6s ease-in-out infinite}
+@keyframes stampFloat{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-8deg) translateY(-14px)}}
+.stamp-spin{transform-origin:100px 100px;animation:stampSpin 26s linear infinite}
+@keyframes stampSpin{to{transform:rotate(360deg)}}
+@media(max-width:1000px){.stamp{display:none}}
+/* cheeky green tag in hero */
+.hero-tag{display:block;width:min(370px,88%);height:auto;margin:6px auto 34px;transform:rotate(-9deg);filter:drop-shadow(0 22px 36px rgba(0,0,0,.55));cursor:pointer;animation:tagSwingIn 1.1s cubic-bezier(.34,1.56,.64,1) 1.1s both}
+.hero-tag.settled{animation:none}
+.hero-tag.settled:hover{animation:tagWiggle .7s ease}
+@keyframes tagSwingIn{0%{opacity:0;transform:rotate(-32deg) translateY(-30px) scale(.9)}60%{opacity:1}100%{opacity:1;transform:rotate(-9deg) translateY(0) scale(1)}}
+@keyframes tagWiggle{0%,100%{transform:rotate(-9deg)}25%{transform:rotate(-5deg)}50%{transform:rotate(-12deg)}75%{transform:rotate(-7.5deg)}}
+@media(min-width:861px){.hero-tag{position:absolute;right:3%;top:44%;width:min(430px,34vw);margin:0}}
+
+/* ---------- paths ---------- */
+.paths{padding:0 0 110px;margin-top:-40px;z-index:3}
+.paths-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.path{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border:1px solid var(--line);border-radius:var(--rad);padding:30px 26px;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.path::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),transparent);opacity:0;transition:opacity .3s}
+.path:hover{transform:translateY(-6px);border-color:rgba(140,198,63,.45);box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.path:hover::before{opacity:1}
+.path .p-ico{width:52px;height:52px;border-radius:12px;background:rgba(140,198,63,.1);border:1px solid rgba(140,198,63,.28);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.path .p-ico svg{width:26px;height:26px;stroke:var(--green)}
+.path h3{font-size:1.18rem;font-weight:700;margin-bottom:10px}
+.path p{font-size:.9rem;color:var(--gray);line-height:1.55}
+.path .p-go{margin-top:18px;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.path .p-go::after{content:"→";transition:transform .25s}
+.path:hover .p-go::after{transform:translateX(5px)}
+
+/* ---------- story ---------- */
+.story{padding:110px 0}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story p.body{color:#B9C2B4;margin-bottom:18px;font-size:1.05rem}
+.story .ftet{font-family:var(--head);font-weight:800;font-size:1.5rem;color:var(--green);margin:26px 0 30px}
+/* animated tag */
+.tag-scene{display:flex;align-items:center;justify-content:center;position:relative;min-height:420px}
+.tag-card{background:linear-gradient(165deg,#20262B,#171C20);border:1px solid var(--line);border-radius:18px;padding:34px;width:min(400px,100%);box-shadow:var(--shadow);position:relative}
+.tag-card .tc-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:18px;margin-bottom:20px}
+.tag-card .tc-title{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--gray);text-transform:uppercase}
+.tag-row{display:flex;justify-content:space-between;font-size:.88rem;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.tag-row .k{color:var(--gray);font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.tag-row .v{font-weight:600}
+.tc-stamp{position:absolute;bottom:-26px;right:-20px;width:150px;height:150px;transform:rotate(-12deg) scale(0);transition:transform .6s cubic-bezier(.2,2.2,.4,.8) .5s}
+.tag-card.stamped .tc-stamp{transform:rotate(-12deg) scale(1)}
+.checkline{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:.92rem;color:#CBD3C6;opacity:0;transform:translateX(-12px);transition:.45s}
+.tag-card.stamped .checkline{opacity:1;transform:none}
+.checkline:nth-of-type(1){transition-delay:.1s}.checkline:nth-of-type(2){transition-delay:.25s}.checkline:nth-of-type(3){transition-delay:.4s}
+.checkline .cbx{width:20px;height:20px;border-radius:6px;background:rgba(140,198,63,.15);border:1px solid var(--green);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800}
+@keyframes tagSwingIn{0%{opacity:0;transform:rotate(-32deg) translateY(-30px) scale(.9)}60%{opacity:1}100%{opacity:1;transform:rotate(-9deg) translateY(0) scale(1)}}
+@keyframes tagWiggle{0%,100%{transform:rotate(-9deg)}25%{transform:rotate(-5deg)}50%{transform:rotate(-12deg)}75%{transform:rotate(-7.5deg)}}
+
+/* ---------- services ---------- */
+.services{padding:110px 0 120px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.svc{background:var(--paper-2);border:1px solid var(--line-2);border-radius:var(--rad);padding:34px 30px;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.svc:hover{transform:translateY(-6px);box-shadow:0 26px 50px -22px rgba(16,19,21,.28);border-color:rgba(140,198,63,.5)}
+.svc .s-num{position:absolute;top:22px;right:26px;font-family:var(--mono);font-size:.7rem;color:rgba(16,19,21,.28);letter-spacing:.14em}
+.svc .s-ico{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(140,198,63,.16),rgba(140,198,63,.05));border:1px solid rgba(95,148,33,.3);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.svc .s-ico svg{width:28px;height:28px;stroke:var(--green-deep)}
+.svc h3{font-size:1.22rem;font-weight:700;margin-bottom:10px;color:var(--ink)}
+.svc p{font-size:.92rem;color:var(--gray-dark);line-height:1.6}
+.svc .s-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.svc .s-tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-deep);background:rgba(140,198,63,.12);padding:4px 10px;border-radius:100px}
+
+/* ---------- goals ---------- */
+.goals{padding:100px 0 110px}
+.goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.goal{background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:24px 24px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:.3s;font-weight:600;font-size:1rem}
+.goal:hover{border-color:var(--green);background:rgba(140,198,63,.07);transform:translateY(-4px)}
+.goal .g-ico{width:44px;height:44px;border-radius:10px;background:rgba(140,198,63,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.goal .g-ico svg{width:22px;height:22px;stroke:var(--green)}
+.goal small{display:block;font-weight:500;color:var(--gray);font-size:.78rem;margin-top:3px}
+
+/* ---------- standard ---------- */
+.standard{padding:110px 0}
+.std-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.std-list{display:flex;flex-direction:column;gap:0;counter-reset:std}
+.std-item{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line-2);align-items:flex-start}
+.std-item:last-child{border-bottom:none}
+.std-item .box{width:30px;height:30px;border-radius:8px;border:2px solid var(--green-deep);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;position:relative;color:transparent;font-weight:800;font-size:.85rem;transition:.35s}
+.std-item.on .box{background:var(--green);border-color:var(--green);color:#10250A}
+.std-item h4{font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;font-family:var(--head)}
+.std-item p{font-size:.9rem;color:var(--gray-dark)}
+.std-photo{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.std-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.4}
+.std-photo .ph-chip{position:absolute;top:18px;left:18px}
+
+/* ---------- process ---------- */
+.process{padding:110px 0 130px}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:70px;position:relative}
+.steps::before{content:"";position:absolute;top:26px;left:7%;right:7%;height:2px;background:var(--line)}
+.steps .prog{position:absolute;top:26px;left:7%;height:2px;background:linear-gradient(90deg,var(--green-deep),var(--green));width:0;transition:width 1.6s cubic-bezier(.4,0,.2,1);box-shadow:0 0 12px var(--green-glow)}
+.step{text-align:center;position:relative;padding:0 8px}
+.step .s-dot{width:52px;height:52px;margin:0 auto 18px;border-radius:50%;background:var(--ink-3);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.8rem;color:var(--gray);position:relative;z-index:1;transition:.4s}
+.step.on .s-dot{border-color:var(--green);color:var(--green);background:rgba(140,198,63,.1);box-shadow:0 0 20px -4px var(--green-glow)}
+.step.done .s-dot{background:var(--green);border-color:var(--green);color:#10250A;font-weight:800}
+.step h4{font-size:.92rem;font-weight:700;margin-bottom:6px}
+.step p{font-size:.76rem;color:var(--gray);line-height:1.5}
+</style>
+<style>
+/* ---------- calculators ---------- */
+.calc{padding:110px 0 120px}
+.calc-shell{margin-top:56px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.calc-tabs{display:flex;border-bottom:1px solid var(--line-2);overflow-x:auto}
+.calc-tab{flex:1;padding:20px 18px;background:none;border:none;font-family:var(--head);font-weight:700;font-size:.95rem;color:var(--gray-dark);cursor:pointer;border-bottom:3px solid transparent;transition:.25s;white-space:nowrap;min-width:150px}
+.calc-tab.on{color:var(--green-deep);border-bottom-color:var(--green);background:rgba(140,198,63,.06)}
+.calc-pane{display:none;padding:44px;grid-template-columns:1.15fr .85fr;gap:50px}
+.calc-pane.on{display:grid}
+.ctrl{margin-bottom:30px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem;color:var(--ink);margin-bottom:12px;font-family:var(--head)}
+.ctrl label output{color:var(--green-deep);font-family:var(--mono);font-weight:700}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--green) var(--fill,50%),#E1E6DC var(--fill,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--green-deep);box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--green-deep);box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:grab}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.seg button{padding:11px 18px;border-radius:9px;border:1.5px solid var(--line-2);background:#fff;font-family:var(--body);font-weight:600;font-size:.86rem;color:var(--gray-dark);cursor:pointer;transition:.2s}
+.seg button.on{background:var(--ink);color:var(--green);border-color:var(--ink)}
+.calc-out{background:linear-gradient(170deg,var(--ink-2),var(--ink));border-radius:16px;padding:36px 32px;color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.calc-out::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,198,63,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,198,63,.06) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+.co-head{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-bottom:8px;position:relative}
+.co-big{font-family:var(--head);font-weight:900;font-size:clamp(2.4rem,4vw,3.4rem);color:var(--green);line-height:1;margin-bottom:6px;position:relative}
+.co-cap{font-size:.85rem;color:var(--gray);position:relative}
+.co-rows{margin-top:28px;border-top:1px solid var(--line);position:relative}
+.co-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.9rem}
+.co-row .k{color:var(--gray)}
+.co-row .v{font-weight:700;font-family:var(--mono);font-size:.85rem}
+.co-note{margin-top:auto;padding-top:22px;font-size:.72rem;color:#6B746D;position:relative}
+.calc-cta{margin-top:20px;position:relative}
+.calc-disclaimer{margin-top:34px;display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line-2);border-left:3px solid var(--green);border-radius:12px;padding:18px 20px}
+.calc-disclaimer svg{width:20px;height:20px;stroke:var(--green-deep);flex-shrink:0;margin-top:2px}
+.calc-disclaimer p{font-size:.78rem;color:var(--gray-dark);line-height:1.65}
+.calc-disclaimer p strong{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green-deep);display:block;margin-bottom:5px}
+
+/* ---------- tech ---------- */
+.tech{padding:100px 0}
+.tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px}
+.brand{background:var(--ink-3);border:1px solid var(--line);border-radius:var(--rad);padding:34px 28px;transition:.3s;position:relative}
+.brand:hover{border-color:rgba(140,198,63,.4);transform:translateY(-5px)}
+.brand .b-logo{height:38px;display:flex;align-items:center;margin-bottom:14px}
+.brand .b-logo img{max-height:100%;max-width:160px;object-fit:contain;object-position:left}
+.brand .b-logo .b-name{display:none;margin-bottom:0}
+.brand .b-logo.noimg img{display:none}
+.brand .b-logo.noimg .b-name{display:block}
+.brand .b-name{font-family:var(--head);font-weight:800;font-size:1.5rem;letter-spacing:.02em;margin-bottom:12px;color:#fff}
+.brand p{font-size:.85rem;color:var(--gray);line-height:1.55}
+.brand .b-for{margin-top:16px;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+
+/* ---------- partners ---------- */
+.partners{padding:110px 0 120px}
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.pt-card{border-radius:18px;overflow:hidden;position:relative;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line-2)}
+.pt-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pt-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,16,18,.95) 8%,rgba(13,16,18,.55) 45%,rgba(13,16,18,.15) 100%)}
+.pt-body{position:relative;z-index:2;padding:36px;color:#fff}
+.pt-body .chip{margin-bottom:16px}
+.pt-body h3{font-size:1.65rem;font-weight:800;margin-bottom:12px}
+.pt-body p{font-size:.95rem;color:#C6CEC2;max-width:420px;margin-bottom:22px}
+
+/* ---------- areas ---------- */
+.areas{padding:110px 0}
+.areas-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.az-map{filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
+.city-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.city{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;padding:9px 16px;border-radius:100px;border:1px solid var(--line);color:#C9CFC6;transition:.2s;cursor:default}
+.city:hover{border-color:var(--green);color:var(--green)}
+.city.hq{border-color:rgba(140,198,63,.5);color:var(--green);background:rgba(140,198,63,.08)}
+
+/* ---------- projects ---------- */
+.projects{padding:110px 0 120px}
+.prj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.prj{background:var(--paper-2);border:1px solid var(--line-2);border-radius:var(--rad);overflow:hidden;transition:.3s}
+.prj:hover{transform:translateY(-6px);box-shadow:0 26px 50px -22px rgba(16,19,21,.3)}
+.prj-img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.prj-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.prj:hover .prj-img img{transform:scale(1.05)}
+.prj-img .chip{position:absolute;top:14px;left:14px;background:rgba(13,16,18,.75);backdrop-filter:blur(6px)}
+.prj-body{padding:24px}
+.prj-body h3{font-size:1.08rem;font-weight:700;color:var(--ink);margin-bottom:14px}
+.prj-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.prj-meta div{font-size:.78rem}
+.prj-meta .k{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:2px}
+.prj-meta .v{font-weight:700;color:var(--ink)}
+
+/* ---------- contact ---------- */
+.contact{padding:120px 0 130px}
+.ct-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+.ct-info h2{margin-bottom:22px}
+.ct-lines{margin-top:34px;display:flex;flex-direction:column;gap:4px}
+.ct-line{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.ct-line svg{width:22px;height:22px;stroke:var(--green);flex-shrink:0}
+.ct-line .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);display:block}
+.ct-line .v{font-weight:700;font-size:1.02rem}
+.form-card{background:var(--paper-2);border-radius:20px;padding:42px;color:var(--ink);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.form-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed rgba(16,19,21,.2);padding-bottom:20px;margin-bottom:26px}
+.form-head .fh-t{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray-dark)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-field{margin-bottom:16px}
+.f-field label{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-dark);margin-bottom:7px}
+.f-field input,.f-field select,.f-field textarea{width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--paper);font-family:var(--body);font-size:.95rem;color:var(--ink);outline:none;transition:border-color .2s}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--green)}
+.form-card .btn{width:100%;margin-top:8px}
+.form-stamp{position:absolute;inset:0;background:rgba(255,255,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:5}
+.form-stamp.show{opacity:1;pointer-events:auto}
+.form-stamp svg{width:170px;height:170px;transform:scale(0) rotate(-14deg)}
+.form-stamp.show svg{animation:stampIn .55s cubic-bezier(.2,2,.4,.8) .15s forwards}
+@keyframes stampIn{to{transform:scale(1) rotate(-14deg)}}
+.form-stamp h3{font-family:var(--head);font-size:1.5rem;color:var(--ink)}
+.form-stamp p{color:var(--gray-dark);font-size:.92rem;max-width:300px;text-align:center}
+
+/* ---------- footer ---------- */
+footer{background:#0B0E10;border-top:1px solid var(--line);padding:70px 0 36px}
+.ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;margin-bottom:54px}
+.ft-grid h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-bottom:20px}
+.ft-grid ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-grid ul a{font-size:.9rem;color:#AEB6AC;transition:color .2s}
+.ft-grid ul a:hover{color:var(--green)}
+.ft-about p{font-size:.88rem;color:var(--gray);max-width:300px;margin-top:18px}
+.ft-bottom{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem;color:#69726B}
+.ft-bottom .ftet{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-size:.68rem}
+
+/* sticky mobile CTA */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(14,17,19,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.sticky-cta .btn{width:100%;padding:15px}
+
+/* count-up */
+.stats{display:flex;gap:44px;margin-top:40px;flex-wrap:wrap}
+.stat .num{font-family:var(--head);font-weight:900;font-size:2.4rem;color:var(--green)}
+.stat .lbl{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);margin-top:4px}
+.stat .lbl-date{display:block;color:var(--green);font-size:.6rem;letter-spacing:.14em;margin-top:5px;opacity:.85}
+
+/* ---------- responsive ---------- */
+@media(max-width:1060px){
+  .paths-grid{grid-template-columns:1fr 1fr}
+  .svc-grid,.prj-grid{grid-template-columns:1fr 1fr}
+  .tech-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(4,1fr);gap:34px 0}
+  .steps::before,.steps .prog{display:none}
+}
+@media(max-width:860px){
+  .ft-grid{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .burger{display:block}
+  .story-grid,.std-grid,.areas-grid,.ct-grid,.pt-grid{grid-template-columns:1fr;gap:50px}
+  .calc-pane{grid-template-columns:1fr;padding:30px 22px}
+  .sticky-cta{display:block}
+  body{padding-bottom:74px}
+  .hero{min-height:92svh}
+  .trustbar{gap:10px 22px}
+}
+@media(max-width:640px){
+  .ft-grid{grid-template-columns:1fr;gap:36px}
+  .paths-grid,.svc-grid,.prj-grid,.goal-grid,.tech-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .f-row{grid-template-columns:1fr}
+  .hero-btns .btn{width:100%}
+  .form-card{padding:30px 22px}
+  .logo-img{height:auto;width:160px;margin:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo" aria-label="GreenTag LLC home"><img class="logo-img" src="assets/images/GreentagLogo1Trans_8078f80f.webp" alt="GreenTag LLC — Home Services"></a>
+    <ul class="nav-links">
+      <li><a href="#top">Home</a></li>
+      <li class="dd"><a href="#story">About</a>
+        <ul class="dd-menu">
+          <li><a href="story.html">The GreenTag Story</a></li>
+          <li><a href="standard.html">The GreenTag Standard</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="projects.html">Featured Projects</a></li>
+        </ul>
+      </li>
+      <li class="dd dd-wide"><a href="#services">Services</a>
+        <ul class="dd-menu">
+          <li><a href="electrical.html">Electrical Contracting</a></li>
+          <li><a href="solar.html">Solar Installation</a></li>
+          <li><a href="battery.html">Battery Backup Systems</a></li>
+          <li><a href="ev-charging.html">EV Charger Installation</a></li>
+          <li><a href="panel-upgrades.html">Electrical Panel Upgrades</a></li>
+          <li><a href="mini-splits.html">Mini-Splits</a></li>
+          <li><a href="roofing.html">Roofing</a></li>
+          <li><a href="detach-reset.html">Solar Detach &amp; Reset</a></li>
+          <li><a href="solar-repair.html">Solar Service &amp; Repair</a></li>
+          <li><a href="critter-guard.html">Critter Guard</a></li>
+          <li><a href="commercial.html">Commercial Energy Solutions</a></li>
+          <li><a href="maintenance.html">Operations &amp; Maintenance</a></li>
+        </ul>
+      </li>
+      <li class="dd"><a href="#partners">Partners</a>
+        <ul class="dd-menu">
+          <li><a href="dealer-program.html">Sales Org / Dealer Program</a></li>
+          <li><a href="referral-partner.html">Referral Partner</a></li>
+          <li><a href="#contact">Become a Partner</a></li>
+        </ul>
+      </li>
+      <li class="dd"><a href="service-areas.html">Service Areas</a>
+        <ul class="dd-menu">
+          <li><a href="service-areas.html">Arizona</a></li>
+          <li><a href="phoenix.html">Phoenix Metro</a></li>
+          <li><a href="tucson.html">Tucson</a></li>
+          <li><a href="illinois.html">Illinois<span class="soon">Soon</span></a></li>
+        </ul>
+      </li>
+      <li class="dd"><a href="#calculators">Resources</a>
+        <ul class="dd-menu">
+          <li><a href="#calculators">Energy Calculators</a></li>
+          <li><a href="projects.html">Project Gallery</a></li>
+          <li><a href="guides.html">Energy Guides</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-g nav-cta">Get GreenTagged</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="m-menu" id="mmenu">
+  <a href="#top">Home</a>
+  <div class="m-group"><button type="button">About</button>
+    <div class="m-sub"><a href="story.html">The GreenTag Story</a><a href="standard.html">The GreenTag Standard</a><a href="how-it-works.html">How It Works</a><a href="projects.html">Featured Projects</a></div></div>
+  <div class="m-group"><button type="button">Services</button>
+    <div class="m-sub"><a href="electrical.html">Electrical Contracting</a><a href="solar.html">Solar Installation</a><a href="battery.html">Battery Backup Systems</a><a href="ev-charging.html">EV Charger Installation</a><a href="panel-upgrades.html">Electrical Panel Upgrades</a><a href="mini-splits.html">Mini-Splits</a>
+      <a href="roofing.html">Roofing</a><a href="detach-reset.html">Solar Detach &amp; Reset</a><a href="solar-repair.html">Solar Service &amp; Repair</a><a href="critter-guard.html">Critter Guard</a><a href="commercial.html">Commercial Energy Solutions</a><a href="maintenance.html">Operations &amp; Maintenance</a></div></div>
+  <div class="m-group"><button type="button">Partners</button>
+    <div class="m-sub"><a href="dealer-program.html">Sales Org / Dealer Program</a>
+      <a href="referral-partner.html">Referral Partner</a><a href="#contact">Become a Partner</a></div></div>
+  <div class="m-group"><button type="button">Service Areas</button>
+    <div class="m-sub"><a href="service-areas.html">Arizona</a><a href="phoenix.html">Phoenix Metro</a><a href="tucson.html">Tucson</a><a href="illinois.html">Illinois (Coming Soon)</a></div></div>
+  <div class="m-group"><button type="button">Resources</button>
+    <div class="m-sub"><a href="#calculators">Energy Calculators</a><a href="projects.html">Project Gallery</a><a href="guides.html">Energy Guides</a><a href="faq.html">FAQ</a></div></div>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-g" style="margin-top:20px">Get GreenTagged</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero bp" id="top">
+  <div class="hero-bg"><img src="assets/images/greentag_logo_proof_polo_faf4d3d8.png" alt="GreenTag electrician reviewing a completed solar and battery installation at dusk" fetchpriority="high"></div>
+  <svg class="stamp" viewBox="0 0 200 200" fill="none">
+    <defs><path id="stCircle" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
+    <circle cx="100" cy="100" r="95" stroke="#8CC63F" stroke-width="4" opacity=".9"/>
+    <circle cx="100" cy="100" r="47" stroke="#8CC63F" stroke-width="2" opacity=".55"/>
+    <g class="stamp-spin">
+      <text font-family="JetBrains Mono,monospace" font-size="14.5" letter-spacing="2" fill="#8CC63F" font-weight="600">
+        <textPath href="#stCircle" textLength="438" lengthAdjust="spacingAndGlyphs">GREENTAG APPROVED • FIRST TIME • EVERY TIME •&#160;</textPath>
+      </text>
+    </g>
+    <path d="M80 101 l15 15 l27 -32" stroke="#8CC63F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-badge rv"><span class="dot"></span>Licensed Electrical &amp; Energy Contractor</div>
+    <h1 class="rv rv-d1">Your Home. Your Business.<br>Your Power. <span class="ap">Approved.</span></h1>
+    <p class="rv rv-d2">Whether you need electrical work, solar, battery backup, EV charging, or commercial energy solutions, GreenTag delivers projects the right way — from engineering and permitting to installation and final inspection.</p>
+    <svg class="hero-tag" viewBox="0 0 820 560" role="img" aria-label="GreenTag certificate of acceptance — Another One Done Right!" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="tagGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#A9E052"/><stop offset="1" stop-color="#8CC63F"/>
+        </linearGradient>
+        <linearGradient id="tagShine" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M130 22 H782 Q798 22 798 38 V522 Q798 538 782 538 H130 L24 434 V126 Z" fill="url(#tagGrad)" stroke="rgba(0,0,0,.22)" stroke-width="1.5"/>
+      <path d="M130 22 H782 Q798 22 798 38 V184 H24 V126 Z" fill="url(#tagShine)"/>
+      <circle cx="74" cy="280" r="27" fill="#15181A"/><circle cx="74" cy="280" r="26" fill="none" stroke="#3A4045" stroke-width="1.5"/><circle cx="74" cy="280" r="12" fill="#07090A"/>
+      <rect x="162" y="54" width="604" height="440" rx="14" fill="none" stroke="#17200E" stroke-width="2.5"/>
+      <!-- header -->
+      <g stroke="#17200E" fill="none">
+        <circle cx="204" cy="102" r="23" stroke-width="3.5"/>
+        <path d="M193 103 l8 8 l15 -18" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <text x="240" y="97" font-family="Archivo, sans-serif" font-weight="900" font-style="italic" font-size="26" fill="#17200E">GREENTAG LLC</text>
+      <text x="240" y="117" font-family="Archivo, sans-serif" font-weight="700" font-size="9.5" letter-spacing="1" fill="#17200E">LICENSED ELECTRICAL &amp; ENERGY CONTRACTOR</text>
+      <line x1="240" y1="126" x2="500" y2="126" stroke="#17200E" stroke-width="2"/>
+      <!-- accepted stamp -->
+      <g transform="rotate(-3 644 100)">
+        <rect x="530" y="66" width="228" height="64" rx="8" fill="none" stroke="#17200E" stroke-width="5"/>
+        <path d="M546 99 l12 12 l20 -25" fill="none" stroke="#17200E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="584" y="110" font-family="Archivo, sans-serif" font-weight="900" font-size="26" letter-spacing="1" fill="#17200E">ACCEPTED</text>
+      </g>
+      <!-- checkboxes: aligned rows -->
+      <g font-family="Archivo, sans-serif" font-weight="700" font-size="15" letter-spacing=".5" fill="#17200E">
+        <g fill="none" stroke="#17200E" stroke-width="2.5">
+          <rect x="186" y="172" width="19" height="19" rx="3"/><rect x="186" y="208" width="19" height="19" rx="3"/>
+          <rect x="372" y="172" width="19" height="19" rx="3"/><rect x="372" y="208" width="19" height="19" rx="3"/><rect x="372" y="244" width="19" height="19" rx="3"/>
+          <rect x="580" y="172" width="19" height="19" rx="3"/><rect x="580" y="208" width="19" height="19" rx="3"/>
+        </g>
+        <path d="M189 181 l6 7 l11 -13" fill="none" stroke="#17200E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="213" y="188" font-weight="900" font-size="16">ELECTRICAL</text><text x="213" y="223">SOLAR</text>
+        <text x="399" y="187">ROOFING</text><text x="399" y="223">MINI SPLITS</text><text x="399" y="259">BATTERY BACKUP</text>
+        <text x="607" y="187">EV CHARGING</text><text x="607" y="223">COMMERCIAL</text>
+      </g>
+      <!-- form rows: labels right-aligned to one edge, ruled lines on a shared grid -->
+      <g font-family="Archivo, sans-serif" font-weight="700" font-size="15" letter-spacing=".4" fill="#17200E" text-anchor="end">
+        <text x="280" y="316">ADDRESS:</text>
+        <text x="280" y="362">PROJECT:</text>
+        <text x="648" y="362">PERMIT NO.:</text>
+        <text x="280" y="408">COMMENTS:</text>
+        <text x="280" y="454">INSPECTOR:</text>
+        <text x="648" y="454">DATE:</text>
+      </g>
+      <g stroke="#17200E" stroke-width="2">
+        <line x1="292" y1="322" x2="758" y2="322"/>
+        <line x1="292" y1="368" x2="520" y2="368"/><line x1="656" y1="368" x2="758" y2="368"/>
+        <line x1="292" y1="414" x2="758" y2="414"/>
+        <line x1="292" y1="460" x2="520" y2="460"/><line x1="656" y1="460" x2="758" y2="460"/>
+      </g>
+      <g font-family="Caveat, cursive" font-weight="600" fill="#111408">
+        <text x="302" y="315" font-size="27" textLength="440" lengthAdjust="spacingAndGlyphs">2632 Happy Customer St. — Phoenix, AZ</text>
+        <text x="302" y="361" font-size="25" textLength="205" lengthAdjust="spacingAndGlyphs">Another One Done Right!</text>
+        <text x="662" y="361" font-size="21" textLength="90" lengthAdjust="spacingAndGlyphs">2-1023342</text>
+        <text x="302" y="407" font-size="24" textLength="440" lengthAdjust="spacingAndGlyphs">First time. Every time. That's how we roll.</text>
+        <text x="304" y="453" font-size="27" textLength="140" lengthAdjust="spacingAndGlyphs">Always Pass</text>
+        <text id="tagDate" x="662" y="453" font-size="21" textLength="88" lengthAdjust="spacingAndGlyphs">07/21/26</text>
+      </g>
+      <!-- footer -->
+      <text x="178" y="520" font-family="Archivo, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.4" fill="#17200E">THANK YOU FOR DOING IT RIGHT.</text>
+      <text x="758" y="520" text-anchor="end" font-family="Archivo, sans-serif" font-weight="900" font-size="12" letter-spacing="1" fill="#17200E">(877) GRN-PASS &#8226; GREENTAG.COM</text>
+    </svg>
+    <div class="hero-btns rv rv-d3">
+      <a href="#contact" class="btn btn-g">Get GreenTagged <span class="arr">→</span></a>
+      <a href="#partners" class="btn btn-o">Become a Partner</a>
+    </div>
+    <div class="trustbar rv rv-d4">
+      <span>Licensed Contractor</span><span>Residential &amp; Commercial</span><span>Engineering • Procurement • Construction</span><span>First Time. Every Time.</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PATHS ============ -->
+<section class="paths">
+  <div class="wrap">
+    <div class="paths-grid">
+      <div class="path rv" onclick="document.querySelector('#services').scrollIntoView({behavior:'smooth'})">
+        <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
+        <h3>I'm a Homeowner</h3>
+        <p>Electrical upgrades, solar, battery backup, EV charging, and energy-efficient home solutions.</p>
+        <span class="p-go">Explore Home Solutions</span>
+      </div>
+      <div class="path rv rv-d1" onclick="document.querySelector('#partners').scrollIntoView({behavior:'smooth'})">
+        <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16"/><path d="M15 9h4a2 2 0 012 2v10"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></div>
+        <h3>I'm a Business Owner</h3>
+        <p>Commercial electrical, energy infrastructure, battery storage, EV charging, and long-term operational support.</p>
+        <span class="p-go">Commercial Solutions</span>
+      </div>
+      <div class="path rv rv-d2" onclick="document.querySelector('#partners').scrollIntoView({behavior:'smooth'})">
+        <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l10-9 10 9"/><path d="M12 4v9"/><path d="M6 21l6-8 6 8"/></svg></div>
+        <h3>I'm a Roofing Contractor</h3>
+        <p>A dependable partner for Solar Detach &amp; Reset, electrical coordination, and ongoing service.</p>
+        <span class="p-go">Partner With Us</span>
+      </div>
+      <div class="path rv rv-d3" onclick="document.querySelector('#partners').scrollIntoView({behavior:'smooth'})">
+        <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.5c3 0 5 2 5 5"/></svg></div>
+        <h3>I'm a Sales Org / Partner</h3>
+        <p>A licensed EPC partner handling engineering, permitting, installation, inspections, and customer support.</p>
+        <span class="p-go">Become a Dealer</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ STORY ============ -->
+<section class="story bp" id="story">
+  <div class="wrap">
+    <div class="story-grid">
+      <div>
+        <div class="kicker rv">The GreenTag Story</div>
+        <h2 class="rv rv-d1">What Does a<br>Green Tag Mean?</h2>
+        <p class="body rv rv-d2" style="margin-top:24px">In the electrical industry, receiving a <strong style="color:var(--green)">Green Tag</strong> means your project passed inspection. It means the work was completed correctly, safely, and according to code.</p>
+        <p class="body rv rv-d3">That simple idea became our company philosophy. Every project deserves to be completed the right way. Every customer deserves clear communication. Every installation should meet the highest standard.</p>
+        <div class="ftet rv rv-d4">First Time. Every Time.</div>
+        <a href="#standard" class="btn btn-o rv rv-d4">Learn About The GreenTag Standard</a>
+        <div class="stats rv rv-d5">
+          <div class="stat"><div class="num" id="irwNum">0%</div><div class="lbl">Inspection-Ready Work<span class="lbl-date" id="irwDate"></span></div></div>
+          <div class="stat"><div class="num" data-count="11" data-suffix="">0</div><div class="lbl">Core Services</div></div>
+          <div class="stat"><div class="num" data-count="1" data-suffix="st">0</div><div class="lbl">Time. Every Time.</div></div>
+        </div>
+      </div>
+      <div class="tag-scene rv rv-d2">
+        <div class="tag-card" id="tagCard">
+          <div class="tc-head">
+            <span class="tc-title">Inspection Record — NO. 2481</span>
+            <span class="chip chip-ok">Approved</span>
+          </div>
+          <div class="tag-row"><span class="k">Project</span><span class="v">Solar + Battery Backup</span></div>
+          <div class="tag-row"><span class="k">Type</span><span class="v">Residential — 11.4 kW</span></div>
+          <div class="tag-row"><span class="k">Inspector</span><span class="v">City of Phoenix</span></div>
+          <div class="tag-row" style="border-bottom:none"><span class="k">Result</span><span class="v" style="color:var(--green)">Passed — First Visit</span></div>
+          <div style="margin-top:20px">
+            <div class="checkline"><span class="cbx">✓</span>Built to code, permitted &amp; engineered</div>
+            <div class="checkline"><span class="cbx">✓</span>Clean workmanship, property respected</div>
+            <div class="checkline"><span class="cbx">✓</span>Backed by long-term support</div>
+          </div>
+          <svg class="tc-stamp" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="#8CC63F" stroke-width="6"/>
+            <circle cx="100" cy="100" r="72" stroke="#8CC63F" stroke-width="2" opacity=".6"/>
+            <text x="100" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="22" font-weight="700" fill="#8CC63F">GREENTAG</text>
+            <text x="100" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" fill="#8CC63F">APPROVED</text>
+            <text x="100" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="2" fill="#8CC63F" opacity=".7">EST. ARIZONA</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services light bp-light" id="services">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker rv">Our Services</div>
+      <h2 class="rv rv-d1">Complete Electrical &amp;<br>Energy Solutions</h2>
+      <p class="sub rv rv-d2">GreenTag provides complete residential and commercial services — from electrical contracting to modern energy solutions — all under one roof.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv"><span class="s-num">SVC-01</span>
+        <div class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 L5 13 h5 L9 22 l9 -12 h-6 Z"/></svg></div>
+        <h3><a href="electrical.html" class="svc-go">Electrical Services</a></h3>
+        <p>Licensed electrical contracting for homes and businesses — panel upgrades, rewiring, troubleshooting, and code corrections done right.</p>
+        <div class="s-tags"><span class="s-tag">Panel Upgrades</span><span class="s-tag">Wiring</span><span class="s-tag">Code Compliance</span></div>
+      </div>
+      <div class="svc rv rv-d1"><span class="s-num">SVC-02</span>
+        <div class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3><a href="solar.html" class="svc-go">Solar Installation</a></h3>
+        <p>Engineered solar systems designed for your actual usage — permitted, installed, and inspected by licensed professionals.</p>
+        <div class="s-tags"><span class="s-tag">Design</span><span class="s-tag">Permitting</span><span class="s-tag">Install</span></div>
+      </div>
+      <div class="svc rv rv-d2"><span class="s-num">SVC-03</span>
+        <div class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><path d="M11 10l-2 3h3l-2 3"/></svg></div>
+        <h3><a href="battery.html" class="svc-go">Battery Backup</a></h3>
+        <p>Whole-home and commercial battery systems that keep your power on when the grid goes down — sized for what matters most.</p>
+        <div class="s-tags"><span class="s-tag">Tesla</span><span class="s-tag">FranklinWH</span><span class="s-tag">EG4</span></div>
+      </div>
+      <div class="svc rv"><span class="s-num">SVC-04</span>
+        <div class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V7a2 2 0 012-2h6a2 2 0 012 2v14"/><path d="M4 21h14"/><path d="M16 9h2a2 2 0 012 2v5a1.5 1.5 0 01-3 0V9"/><path d="M11 8l-1.8 3h2.6L10 14"/></svg></div>
+        <h3><a href="ev-charging.html" class="svc-go">EV Charger Installation</a></h3>
+        <p>Level 2 home charging and commercial charging infrastructure — installed to code with the panel capacity to support it.</p>
+        <div class="s-tags"><span class="s-tag">Level 2</span><span class="s-tag">Commercial</span><span class="s-tag">Load Calc</span></div>
+      </div>
+      <div class="svc rv rv-d1"><span class="s-num">SVC-05</span>
+        <div class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-4h6v4"/><path d="M9 11h6"/></svg></div>
+        <h3><a href="commercial.html" class="svc-go">Commercial Energy Solutions</a></h3>
+        <p>Energy infrastructure for commercial properties — electrical, solar, storage, and EV charging with long-term operational support.</p>
+        <div class="s-tags"><span class="s-tag">EPC</span><span class="s-tag">Storage</span><span class="s-tag">Fleet Charging</span></div>
+      </div>
+      <div class="svc rv rv-d2"><span class="s-num">SVC-06</span>
+        <div class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 00-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 006-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+        <h3><a href="maintenance.html" class="svc-go">Operations &amp; Maintenance</a></h3>
+        <p>Solar service &amp; repair, detach &amp; reset, critter guard, and system monitoring — we stand behind the work for the long haul.</p>
+        <div class="s-tags"><span class="s-tag">Detach &amp; Reset</span><span class="s-tag">Repair</span><span class="s-tag">Monitoring</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOALS ============ -->
+<section class="goals bp">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker rv">Find the Right Solution</div>
+      <h2 class="rv rv-d1">Not Sure What You Need?</h2>
+      <p class="sub rv rv-d2">Start with your goal. We'll guide you from there — education first, never a sales pitch.</p>
+    </div>
+    <div class="goal-grid">
+      <a class="goal rv" href="#calculators"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg></span><span>Lower my electric bill<small>Solar &amp; efficiency solutions</small></span></a>
+      <a class="goal rv rv-d1" href="#calculators"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="14" height="12" rx="2"/><path d="M20 10v4"/><path d="M12 9l-2 3h3l-2 3"/></svg></span><span>Backup power<small>Battery systems that keep you on</small></span></a>
+      <a class="goal rv rv-d2" href="#contact"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V7a2 2 0 012-2h6a2 2 0 012 2v14"/><path d="M11 8l-1.8 3h2.6L10 14"/></svg></span><span>EV charging<small>Home &amp; commercial chargers</small></span></a>
+      <a class="goal rv" href="#contact"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg></span><span>Electrical panel upgrade<small>Capacity for modern living</small></span></a>
+      <a class="goal rv rv-d1" href="#partners"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/></svg></span><span>Commercial energy<small>Infrastructure &amp; operations</small></span></a>
+      <a class="goal rv rv-d2" href="roofing.html"><span class="g-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l10-9 10 9"/><path d="M12 4v9"/></svg></span><span>Roofing<small>Residential &amp; commercial</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STANDARD ============ -->
+<section class="standard light bp-light" id="standard">
+  <div class="wrap">
+    <div class="std-grid">
+      <div class="std-photo rv">
+        <span class="chip chip-ok ph-chip" style="background:rgba(13,16,18,.78);backdrop-filter:blur(6px)">Inspection Ready</span>
+        <img src="assets/images/greentag_edited_01_892d0627.png" alt="GreenTag electricians installing solar panels on an Arizona tile roof" loading="lazy">
+      </div>
+      <div>
+        <div class="kicker rv">The GreenTag Standard</div>
+        <h2 class="rv rv-d1">Built Around a<br>Higher Standard</h2>
+        <p class="sub rv rv-d2" style="margin-bottom:30px">Every project runs through the same quality checklist. If it doesn't pass ours, it never meets the inspector's.</p>
+        <div class="std-list">
+          <div class="std-item rv"><span class="box">✓</span><div><h4>Do It Right</h4><p>No shortcuts. Every recommendation starts with what's right for you.</p></div></div>
+          <div class="std-item rv"><span class="box">✓</span><div><h4>Build to Code</h4><p>Engineered, permitted, and installed to pass inspection — the first time.</p></div></div>
+          <div class="std-item rv"><span class="box">✓</span><div><h4>Communicate Clearly</h4><p>You'll always know where your project stands and what happens next.</p></div></div>
+          <div class="std-item rv"><span class="box">✓</span><div><h4>Respect Your Property</h4><p>Clean job sites, careful work, and craftsmanship you can see.</p></div></div>
+          <div class="std-item rv"><span class="box">✓</span><div><h4>Stand Behind Our Work</h4><p>Long-term service and accountability after the install is done.</p></div></div>
+          <div class="std-item rv"><span class="box">✓</span><div><h4>First Time. Every Time.</h4><p>The promise behind our name — every project earns its green tag.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process bp" id="process">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker rv">How It Works</div>
+      <h2 class="rv rv-d1">From First Call to Final Approval</h2>
+      <p class="sub rv rv-d2">A clear, managed process. You always know what's next.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="prog" id="stepProg"></div>
+      <div class="step"><div class="s-dot">01</div><h4>Consultation</h4><p>Understand your goals, usage, and property</p></div>
+      <div class="step"><div class="s-dot">02</div><h4>Site Evaluation</h4><p>On-site assessment by licensed pros</p></div>
+      <div class="step"><div class="s-dot">03</div><h4>Engineering</h4><p>System design built for your needs</p></div>
+      <div class="step"><div class="s-dot">04</div><h4>Permits</h4><p>We handle approvals &amp; paperwork</p></div>
+      <div class="step"><div class="s-dot">05</div><h4>Installation</h4><p>Professional, clean, code-compliant</p></div>
+      <div class="step"><div class="s-dot">06</div><h4>Inspection</h4><p>Passed. First time. Every time.</p></div>
+      <div class="step"><div class="s-dot">07</div><h4>Long-Term Support</h4><p>Service, monitoring &amp; accountability</p></div>
+    </div>
+  </div>
+</section>
+<!-- ============ CALCULATORS ============ -->
+<section class="calc light bp-light" id="calculators">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker rv">Interactive Tools</div>
+      <h2 class="rv rv-d1">Run Your Own Numbers</h2>
+      <p class="sub rv rv-d2">No sales pressure — just math. Estimate your savings, backup needs, and project scope in seconds.</p>
+    </div>
+    <div class="calc-shell rv rv-d2">
+      <div class="calc-tabs">
+        <button class="calc-tab on" data-pane="p-energy">⚡ Energy Savings</button>
+        <button class="calc-tab" data-pane="p-battery">🔋 Battery Backup</button>
+        <button class="calc-tab" data-pane="p-roi">☀️ Solar ROI</button>
+        <button class="calc-tab" data-pane="p-est">📋 Project Estimator</button>
+      </div>
+
+      <!-- Energy Savings -->
+      <div class="calc-pane on" id="p-energy">
+        <div>
+          <div class="ctrl"><label>Average Monthly Electric Bill <output id="e-bill-o">$220</output></label>
+            <input type="range" id="e-bill" min="80" max="800" step="10" value="220"></div>
+          <div class="ctrl"><label>Estimated Bill Offset with Solar <output id="e-off-o">85%</output></label>
+            <input type="range" id="e-off" min="40" max="100" step="5" value="85"></div>
+          <div class="ctrl"><label>Annual Utility Rate Increase <output id="e-esc-o">4%</output></label>
+            <input type="range" id="e-esc" min="2" max="8" step="1" value="4"></div>
+          <div class="calc-disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>
+            <p><strong>Estimates Only &mdash; Not a Quote</strong>All figures produced by these tools are estimates based on industry averages, historical utility data, and typical Arizona conditions. Actual savings, system sizing, production, costs, and payback periods vary based on your property, energy usage, utility rates, equipment selected, and incentive eligibility &mdash; incentives are subject to change and are not guaranteed. Nothing here constitutes a quote, a guarantee of savings, or financial advice. Your exact numbers are determined only after a site evaluation by a licensed GreenTag professional.</p>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="co-head">Estimated 25-Year Savings</div>
+          <div class="co-big" id="e-total">$0</div>
+          <div class="co-cap">by producing your own power instead of renting it</div>
+          <div class="co-rows">
+            <div class="co-row"><span class="k">First-year savings</span><span class="v" id="e-yr1">$0</span></div>
+            <div class="co-row"><span class="k">10-year savings</span><span class="v" id="e-yr10">$0</span></div>
+            <div class="co-row"><span class="k">Monthly bill offset</span><span class="v" id="e-mo">$0/mo</span></div>
+          </div>
+          <a href="#contact" class="btn btn-g calc-cta">Get My Real Numbers <span class="arr">→</span></a>
+          <div class="co-note">Estimates only. Your GreenTag energy review uses your actual usage and utility rates.</div>
+        </div>
+      </div>
+
+      <!-- Battery -->
+      <div class="calc-pane" id="p-battery">
+        <div>
+          <div class="ctrl"><label>What do you want to keep running?</label>
+            <div class="seg" id="b-loads">
+              <button class="on" data-kw="0.8">Essentials</button>
+              <button data-kw="1.6">Essentials + Fridge/AC Room</button>
+              <button data-kw="3.2">Most of Home</button>
+              <button data-kw="5.0">Whole Home</button>
+            </div></div>
+          <div class="ctrl"><label>Hours of Backup Needed <output id="b-hrs-o">12 hrs</output></label>
+            <input type="range" id="b-hrs" min="4" max="72" step="4" value="12"></div>
+          <div class="ctrl"><label>Pair with Solar Recharging?</label>
+            <div class="seg" id="b-solar">
+              <button class="on" data-mult="1">Yes — recharge daily</button>
+              <button data-mult="1.5">No — battery only</button>
+            </div></div>
+          <div class="calc-disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>
+            <p><strong>Estimates Only &mdash; Not a Quote</strong>All figures produced by these tools are estimates based on industry averages, historical utility data, and typical Arizona conditions. Actual savings, system sizing, production, costs, and payback periods vary based on your property, energy usage, utility rates, equipment selected, and incentive eligibility &mdash; incentives are subject to change and are not guaranteed. Nothing here constitutes a quote, a guarantee of savings, or financial advice. Your exact numbers are determined only after a site evaluation by a licensed GreenTag professional.</p>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="co-head">Recommended Storage</div>
+          <div class="co-big" id="b-kwh">0 kWh</div>
+          <div class="co-cap" id="b-sys">—</div>
+          <div class="co-rows">
+            <div class="co-row"><span class="k">Continuous load</span><span class="v" id="b-load">0 kW</span></div>
+            <div class="co-row"><span class="k">Backup duration</span><span class="v" id="b-dur">0 hrs</span></div>
+            <div class="co-row"><span class="k">Typical fit</span><span class="v" id="b-fit">—</span></div>
+          </div>
+          <a href="#contact" class="btn btn-g calc-cta">Size My System <span class="arr">→</span></a>
+          <div class="co-note">Sizing estimate. Final design is engineered from your panel, loads, and goals.</div>
+        </div>
+      </div>
+
+      <!-- ROI -->
+      <div class="calc-pane" id="p-roi">
+        <div>
+          <div class="ctrl"><label>System Size <output id="r-kw-o">8 kW</output></label>
+            <input type="range" id="r-kw" min="4" max="20" step="0.5" value="8"></div>
+          <div class="ctrl"><label>Cost per Watt (installed) <output id="r-cpw-o">$2.80</output></label>
+            <input type="range" id="r-cpw" min="2" max="4" step="0.05" value="2.8"></div>
+          <div class="ctrl"><label>Current Monthly Bill <output id="r-bill-o">$240</output></label>
+            <input type="range" id="r-bill" min="80" max="800" step="10" value="240"></div>
+          <div class="calc-disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>
+            <p><strong>Estimates Only &mdash; Not a Quote</strong>All figures produced by these tools are estimates based on industry averages, historical utility data, and typical Arizona conditions. Actual savings, system sizing, production, costs, and payback periods vary based on your property, energy usage, utility rates, equipment selected, and incentive eligibility &mdash; incentives are subject to change and are not guaranteed. Nothing here constitutes a quote, a guarantee of savings, or financial advice. Your exact numbers are determined only after a site evaluation by a licensed GreenTag professional.</p>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="co-head">Estimated Payback Period</div>
+          <div class="co-big" id="r-pay">0 yrs</div>
+          <div class="co-cap">then decades of low-cost power</div>
+          <div class="co-rows">
+            <div class="co-row"><span class="k">System cost (gross)</span><span class="v" id="r-cost">$0</span></div>
+            <div class="co-row"><span class="k">After 30% federal tax credit*</span><span class="v" id="r-net">$0</span></div>
+            <div class="co-row"><span class="k">Est. annual production</span><span class="v" id="r-prod">0 kWh</span></div>
+            <div class="co-row"><span class="k">25-year net benefit</span><span class="v" id="r-ben">$0</span></div>
+          </div>
+          <a href="#contact" class="btn btn-g calc-cta">Request a Free Energy Review <span class="arr">→</span></a>
+          <div class="co-note">*Incentives vary by eligibility and change over time. Production based on Arizona sun-hours.</div>
+        </div>
+      </div>
+
+      <!-- Estimator -->
+      <div class="calc-pane" id="p-est">
+        <div>
+          <div class="ctrl"><label>Project Type</label>
+            <div class="seg" id="x-type">
+              <button class="on" data-lo="1500" data-hi="4500" data-n="Electrical Panel Upgrade">Panel Upgrade</button>
+              <button data-lo="12000" data-hi="30000" data-n="Solar Installation">Solar</button>
+              <button data-lo="10000" data-hi="25000" data-n="Battery Backup System">Battery</button>
+              <button data-lo="800" data-hi="2500" data-n="EV Charger Installation">EV Charger</button>
+            </div></div>
+          <div class="ctrl"><label>Property Type</label>
+            <div class="seg" id="x-prop">
+              <button class="on" data-mult="1">Residential</button>
+              <button data-mult="1.8">Commercial</button>
+            </div></div>
+          <div class="ctrl"><label>Project Scope <output id="x-scope-o">Standard</output></label>
+            <input type="range" id="x-scope" min="0" max="2" step="1" value="1"></div>
+          <div class="calc-disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>
+            <p><strong>Estimates Only &mdash; Not a Quote</strong>All figures produced by these tools are estimates based on industry averages, historical utility data, and typical Arizona conditions. Actual savings, system sizing, production, costs, and payback periods vary based on your property, energy usage, utility rates, equipment selected, and incentive eligibility &mdash; incentives are subject to change and are not guaranteed. Nothing here constitutes a quote, a guarantee of savings, or financial advice. Your exact numbers are determined only after a site evaluation by a licensed GreenTag professional.</p>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="co-head">Typical Investment Range</div>
+          <div class="co-big" id="x-range">$0</div>
+          <div class="co-cap" id="x-name">—</div>
+          <div class="co-rows">
+            <div class="co-row"><span class="k">Engineering &amp; permits</span><span class="v" style="color:var(--green)">Included</span></div>
+            <div class="co-row"><span class="k">Licensed installation</span><span class="v" style="color:var(--green)">Included</span></div>
+            <div class="co-row"><span class="k">Final inspection</span><span class="v" style="color:var(--green)">Included</span></div>
+          </div>
+          <a href="#contact" class="btn btn-g calc-cta">Get an Exact Quote <span class="arr">→</span></a>
+          <div class="co-note">Ranges reflect typical projects. Your quote is fixed after a site evaluation — no surprises.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH ============ -->
+<section class="tech bp">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker rv">Products &amp; Technology</div>
+      <h2 class="rv rv-d1">Built with Trusted Technology</h2>
+      <p class="sub rv rv-d2">We're not tied to one brand. We install what's right for your project — and stand behind it.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="brand rv"><div class="b-logo"><img src="data:image/png;base64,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" alt="Tesla logo" loading="lazy" onerror="this.parentElement.classList.add('noimg')"><div class="b-name">TESLA</div></div><p>Powerwall storage and industry-leading energy ecosystem for whole-home backup.</p><div class="b-for">Best for: Whole-home backup</div></div>
+      <div class="brand rv rv-d1"><div class="b-logo"><img src="data:image/png;base64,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" alt="FranklinWH logo" loading="lazy" onerror="this.parentElement.classList.add('noimg')"><div class="b-name">FranklinWH</div></div><p>Intelligent whole-home energy management with robust, scalable batteries.</p><div class="b-for">Best for: Smart load management</div></div>
+      <div class="brand rv rv-d2"><div class="b-logo"><img src="data:image/png;base64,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" alt="Enphase logo" loading="lazy" onerror="this.parentElement.classList.add('noimg')"><div class="b-name">enphase</div></div><p>Microinverter technology with panel-level monitoring and proven reliability.</p><div class="b-for">Best for: Solar performance</div></div>
+      <div class="brand rv rv-d3"><div class="b-logo"><img src="data:image/png;base64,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" alt="EG4 logo" loading="lazy" onerror="this.parentElement.classList.add('noimg')"><div class="b-name">EG4</div></div><p>High-value storage and inverter solutions for flexible, budget-smart designs.</p><div class="b-for">Best for: Value &amp; flexibility</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="partners light bp-light" id="partners">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker rv">Partnerships</div>
+      <h2 class="rv rv-d1">A Licensed Partner You Can Build On</h2>
+      <p class="sub rv rv-d2">Roofing companies and sales organizations trust GreenTag as their licensed EPC backbone.</p>
+    </div>
+    <div class="pt-grid">
+      <div class="pt-card rv">
+        <img src="assets/images/greentag_edited_04_396f8bcd.png" alt="Commercial rooftop solar array with battery storage at golden hour" loading="lazy">
+        <div class="pt-body">
+          <span class="chip chip-ok">Dealer Program</span>
+          <h3>Become a Dealer</h3>
+          <p>Join the GreenTag dealer network — sell with a licensed install partner that delivers fast timelines, first-visit inspection passes, and communication your customers will notice.</p>
+          <a href="dealer-program.html" class="btn btn-g">Become a Dealer</a>
+        </div>
+      </div>
+      <div class="pt-card rv rv-d1">
+        <img src="assets/images/greentag_edited_03_79c6f628.png" alt="Electric vehicle charging in a premium residential garage" loading="lazy">
+        <div class="pt-body">
+          <span class="chip chip-rev">Dealer Program</span>
+          <h3>Sales Organizations &amp; Partners</h3>
+          <p>A licensed EPC partner behind every deal — engineering, permitting, installation, inspection, and customer support that protects your reputation.</p>
+          <a href="#contact" class="btn btn-o">Become a Partner</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREAS ============ -->
+<section class="areas bp" id="areas">
+  <div class="wrap">
+    <div class="areas-grid">
+      <div class="rv">
+        <svg class="az-map" viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 14 L272 14 L272 210 L232 326 L120 326 L118 302 L96 300 L94 278 L72 276 L70 254 L48 252 L46 230 L28 228 Z"
+            fill="rgba(140,198,63,.07)" stroke="#8CC63F" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M28 14 L272 14 L272 210 L232 326 L120 326 L118 302 L96 300 L94 278 L72 276 L70 254 L48 252 L46 230 L28 228 Z"
+            fill="none" stroke="rgba(140,198,63,.25)" stroke-width="10" stroke-linejoin="round" opacity=".35"/>
+          <g font-family="JetBrains Mono,monospace" font-size="11" fill="#C9CFC6">
+            <circle cx="148" cy="196" r="7" fill="#8CC63F"><animate attributeName="r" values="7;10;7" dur="2.4s" repeatCount="indefinite"/></circle>
+            <circle cx="148" cy="196" r="14" stroke="#8CC63F" fill="none" opacity=".4"/>
+            <text x="163" y="192" font-weight="700" fill="#fff">PHOENIX</text>
+            <text x="163" y="206" font-size="8.5" fill="#8CC63F">HQ • SERVICE HUB</text>
+            <circle cx="182" cy="238" r="4.5" fill="#8CC63F" opacity=".85"/><text x="192" y="242">TUCSON</text>
+            <circle cx="120" cy="170" r="4.5" fill="#8CC63F" opacity=".85"/><text x="60" y="160">GLENDALE</text>
+            <circle cx="170" cy="212" r="4.5" fill="#8CC63F" opacity=".85"/><text x="180" y="224">MESA</text>
+            <circle cx="92" cy="128" r="4.5" fill="#8CC63F" opacity=".85"/><text x="60" y="116">PRESCOTT</text>
+            <circle cx="168" cy="70" r="4.5" fill="#8CC63F" opacity=".85"/><text x="178" y="74">FLAGSTAFF</text>
+            <circle cx="66" cy="212" r="4.5" fill="#8CC63F" opacity=".85"/><text x="40" y="232">YUMA</text>
+          </g>
+          <g font-family="JetBrains Mono,monospace" font-size="9" fill="#5A6268" letter-spacing="2">
+            <text x="34" y="34">UTILITY COVERAGE — AZ-01</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="kicker rv">Service Areas</div>
+        <h2 class="rv rv-d1">Proudly Serving Arizona</h2>
+        <p class="sub rv rv-d2">From the Valley to the high country, GreenTag crews deliver the same standard everywhere we work — with expansion to Illinois on the horizon.</p>
+        <div class="city-chips rv rv-d3">
+          <span class="city hq">★ Phoenix — HQ</span><span class="city">Scottsdale</span><span class="city">Mesa</span><span class="city">Chandler</span><span class="city">Gilbert</span><span class="city">Tempe</span><span class="city">Glendale</span><span class="city">Peoria</span><span class="city">Surprise</span><span class="city">Tucson</span><span class="city">Prescott</span><span class="city">Flagstaff</span><span class="city">Yuma</span>
+        </div>
+        <div style="margin-top:34px" class="rv rv-d4">
+          <span class="chip chip-plan">Coming Soon — Illinois</span>
+        </div>
+        <a href="#contact" class="btn btn-g rv rv-d4" style="margin-top:30px">Check Your Address <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="projects light bp-light" id="projects">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker rv">Featured Projects</div>
+      <h2 class="rv rv-d1">Every Project Is a Record</h2>
+      <p class="sub rv rv-d2">We document our work like inspectors do — because that's who we build for.</p>
+    </div>
+    <div class="prj-grid">
+      <div class="prj rv">
+        <div class="prj-img"><span class="chip chip-ok">Approved</span><img src="assets/images/greentag_edited_01_892d0627.png" alt="Residential solar installation project" loading="lazy"></div>
+        <div class="prj-body">
+          <h3>Residential Solar + Battery</h3>
+          <div class="prj-meta">
+            <div><span class="k">Project Type</span><span class="v">Solar + Storage</span></div>
+            <div><span class="k">Location</span><span class="v">Scottsdale, AZ</span></div>
+            <div><span class="k">System</span><span class="v">11.4 kW + 13.5 kWh</span></div>
+            <div><span class="k">Inspection</span><span class="v" style="color:var(--green-deep)">Passed — 1st visit</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="prj rv rv-d1">
+        <div class="prj-img"><span class="chip chip-ok">Approved</span><img src="assets/images/greentag_edited_03_79c6f628.png" alt="Home EV charger installation project" loading="lazy"></div>
+        <div class="prj-body">
+          <h3>EV Charging + Panel Upgrade</h3>
+          <div class="prj-meta">
+            <div><span class="k">Project Type</span><span class="v">EV + Electrical</span></div>
+            <div><span class="k">Location</span><span class="v">Gilbert, AZ</span></div>
+            <div><span class="k">System</span><span class="v">Level 2 • 200A Panel</span></div>
+            <div><span class="k">Inspection</span><span class="v" style="color:var(--green-deep)">Passed — 1st visit</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="prj rv rv-d2">
+        <div class="prj-img"><span class="chip chip-ok">Approved</span><img src="assets/images/greentag_edited_04_396f8bcd.png" alt="Commercial rooftop solar and storage project" loading="lazy"></div>
+        <div class="prj-body">
+          <h3>Commercial Energy Retrofit</h3>
+          <div class="prj-meta">
+            <div><span class="k">Project Type</span><span class="v">Commercial EPC</span></div>
+            <div><span class="k">Location</span><span class="v">Phoenix, AZ</span></div>
+            <div><span class="k">System</span><span class="v">120 kW + Storage</span></div>
+            <div><span class="k">Inspection</span><span class="v" style="color:var(--green-deep)">Passed — 1st visit</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact bp" id="contact">
+  <div class="wrap">
+    <div class="ct-grid">
+      <div class="ct-info">
+        <div class="kicker rv">Ready for Inspection?</div>
+        <h2 class="rv rv-d1">Let's Get You Approved.</h2>
+        <p class="sub rv rv-d2">Tell us about your project. A licensed professional — not a salesperson — will follow up with clear next steps.</p>
+        <div class="ct-lines rv rv-d3">
+          <div class="ct-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.13.96.36 1.9.7 2.8a2 2 0 01-.45 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0122 16.9z"/></svg>
+            <div><span class="k">Call or Text</span><span class="v"><a href="tel:18774767277">877-GRN-PASS</a></span></div></div>
+          <div class="ct-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+            <div><span class="k">Email</span><span class="v"><a href="mailto:greentagsupport@gmail.com">greentagsupport@gmail.com</a></span></div></div>
+          <div class="ct-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><span class="k">Headquarters</span><span class="v">Phoenix, Arizona</span></div></div>
+          <div class="ct-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div><span class="k">License</span><span class="v">AZ ROC # 367151</span></div></div>
+        </div>
+      </div>
+      <div class="form-card rv rv-d2">
+        <div class="form-head">
+          <span class="fh-t">Project Request — Form GT-01</span>
+          <span class="chip chip-plan">Planning</span>
+        </div>
+        <form id="gtForm">
+          <div class="f-row">
+            <div class="f-field"><label>Full Name</label><input type="text" id="fName" name="name" required placeholder="Jane Rivera"></div>
+            <div class="f-field"><label>Phone</label><input type="tel" id="fPhone" name="phone" required placeholder="(602) 555-0100"></div>
+          </div>
+          <div class="f-row">
+            <div class="f-field"><label>Email</label><input type="email" id="fEmail" name="email" required placeholder="jane@email.com"></div>
+            <div class="f-field"><label>ZIP Code</label><input type="text" id="fZip" name="zip" placeholder="85004"></div>
+          </div>
+          <div class="f-row">
+            <div class="f-field"><label>I am a…</label>
+              <select id="fRole" name="role"><option>Homeowner</option><option>Business Owner</option><option>Roofing Contractor</option><option>Sales Organization / Partner</option><option>Referral Partner</option></select></div>
+            <div class="f-field"><label>Project Type</label>
+              <select id="fType" name="projectType"><option>Not sure — help me decide</option><option>Electrical Services</option><option>Solar Installation</option><option>Battery Backup</option><option>EV Charger</option><option>Panel Upgrade</option><option>Solar Detach &amp; Reset</option><option>Commercial Energy</option><option>Service &amp; Repair</option></select></div>
+          </div>
+          <div class="f-field"><label>Tell Us About Your Project</label><textarea id="fMsg" name="message" rows="3" placeholder="What are you trying to accomplish?"></textarea></div>
+          <button type="submit" class="btn btn-g">Get GreenTagged <span class="arr">→</span></button>
+        </form>
+        <div class="form-stamp" id="formStamp">
+          <svg viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="#5F9421" stroke-width="6"/>
+            <circle cx="100" cy="100" r="72" stroke="#5F9421" stroke-width="2" opacity=".6"/>
+            <text x="100" y="88" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="22" font-weight="700" fill="#5F9421">REQUEST</text>
+            <text x="100" y="116" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" fill="#5F9421">RECEIVED</text>
+            <text x="100" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="2" fill="#5F9421" opacity=".7">GREENTAG LLC</text>
+          </svg>
+          <h3>You're On the Board.</h3>
+          <p>A licensed pro will reach out shortly with clear next steps. First Time. Every Time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-about">
+        <a href="#top" class="logo"><img class="logo-img" src="assets/images/GreentagLogo1Trans_8078f80f.webp" alt="GreenTag LLC — Home Services"></a>
+        <p>A licensed electrical and energy contractor delivering complete solutions from engineering through inspection — and standing behind the work long after.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="electrical.html">Electrical Contracting</a></li><li><a href="solar.html">Solar Installation</a></li><li><a href="roofing.html">Roofing</a></li><li><a href="battery.html">Battery Backup</a></li><li><a href="ev-charging.html">EV Charging</a></li><li><a href="commercial.html">Commercial Energy</a></li><li><a href="maintenance.html">Operations &amp; Maintenance</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="story.html">The GreenTag Story</a></li><li><a href="standard.html">The GreenTag Standard</a></li><li><a href="projects.html">Featured Projects</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Partners</h4>
+        <ul><li><a href="dealer-program.html">Dealer Program</a></li><li><a href="#contact">Become a Partner</a></li><li><a href="#calculators">Energy Calculators</a></li></ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 GreenTag LLC — Electrical Contracting. All rights reserved. AZ ROC # 367151</span>
+      <span class="ftet">First Time. Every Time.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta"><a href="#contact" class="btn btn-g">Get GreenTagged →</a></div>
+
+<script>
+// ---------- nav ----------
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+const burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
+burger.onclick=()=>{burger.classList.toggle('open');mmenu.classList.toggle('open');document.body.style.overflow=mmenu.classList.contains('open')?'hidden':''};
+mmenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{burger.classList.remove('open');mmenu.classList.remove('open');document.body.style.overflow=''});
+mmenu.querySelectorAll('.m-group>button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+// ---------- reveal ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ---------- story stamp ----------
+const tagCard=document.getElementById('tagCard');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>tagCard.classList.add('stamped'),400);o.unobserve(e.target)}}),{threshold:.4}).observe(tagCard);
+
+// ---------- standard checklist ----------
+document.querySelectorAll('.std-item').forEach((it,i)=>{
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>it.classList.add('on'),i*140);o.unobserve(e.target)}}),{threshold:.5}).observe(it);
+});
+
+// ---------- process timeline ----------
+const steps=[...document.querySelectorAll('.step')],prog=document.getElementById('stepProg');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){
+  prog.style.width='86%';
+  steps.forEach((s,i)=>setTimeout(()=>{s.classList.add('on');setTimeout(()=>{s.classList.remove('on');s.classList.add('done')},900)},i*220));
+  o.unobserve(e.target)}}),{threshold:.3}).observe(document.getElementById('steps'));
+
+// ---------- counters ----------
+document.querySelectorAll('[data-count]').forEach(el=>{
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){
+    const end=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now();
+    const tick=t=>{const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);o.unobserve(e.target)}}),{threshold:.6}).observe(el);
+});
+
+// ---------- daily inspection-ready % (changes with the date, never 100%) ----------
+(function(){
+  const numEl=document.getElementById('irwNum'),dateEl=document.getElementById('irwDate');
+  if(!numEl)return;
+  const now=new Date();
+  // deterministic seed from today's date -> same value all day, new value each day
+  let seed=now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate();
+  const rand=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+  const dayVal=Math.round((92+rand()*5.7)*10)/10; // 92.0 – 97.7
+  const MIN=92,MAX=97.9;
+  // live date under the label
+  dateEl.textContent=now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  let cur=dayVal;
+  const show=v=>numEl.textContent=v.toFixed(1)+'%';
+  // count-up on scroll into view
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){
+    const t0=performance.now();
+    const tick=t=>{const p=Math.min((t-t0)/1400,1);show(dayVal*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);else startDrift()};
+    requestAnimationFrame(tick);o.unobserve(e.target)}}),{threshold:.6}).observe(numEl);
+  // gentle live fluctuation around today's value (±0.2), stays in 92–97.9
+  function startDrift(){
+    setInterval(()=>{
+      const step=(Math.random()<.5?-0.1:0.1);
+      let next=Math.round((cur+step)*10)/10;
+      if(next>dayVal+0.2||next<dayVal-0.2||next>MAX||next<MIN)next=Math.round((cur-step)*10)/10;
+      cur=Math.min(MAX,Math.max(MIN,next));show(cur);
+    },3800);
+  }
+})();
+
+// ---------- range fill ----------
+const fill=r=>{const p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--fill',p+'%')};
+document.querySelectorAll('input[type=range]').forEach(r=>{fill(r);r.addEventListener('input',()=>fill(r))});
+
+// ---------- tabs ----------
+document.querySelectorAll('.calc-tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.calc-tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.calc-pane').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');document.getElementById(t.dataset.pane).classList.add('on');
+});
+// seg groups
+document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=ev=>{
+  ev.preventDefault();g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calcAll();
+}));
+
+// ---------- calculators ----------
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString();
+function calcEnergy(){
+  const bill=+$('e-bill').value,off=+$('e-off').value/100,esc=+$('e-esc').value/100;
+  $('e-bill-o').textContent='$'+bill;$('e-off-o').textContent=Math.round(off*100)+'%';$('e-esc-o').textContent=Math.round(esc*100)+'%';
+  const mo=bill*off;let total=0,yr=mo*12;
+  for(let i=0;i<25;i++){total+=yr;yr*=1+esc}
+  $('e-mo').textContent=fmt(mo)+'/mo';$('e-yr1').textContent=fmt(mo*12);
+  let t10=0;yr=mo*12;for(let i=0;i<10;i++){t10+=yr;yr*=1+esc}
+  $('e-yr10').textContent=fmt(t10);$('e-total').textContent=fmt(total);
+}
+function calcBattery(){
+  const kw=+document.querySelector('#b-loads .on').dataset.kw;
+  const hrs=+$('b-hrs').value;$('b-hrs-o').textContent=hrs+' hrs';
+  const mult=+document.querySelector('#b-solar .on').dataset.mult;
+  const kwh=Math.max(5,Math.ceil(kw*hrs*mult/2.5)*2.5);
+  $('b-kwh').textContent=kwh+' kWh';$('b-load').textContent=kw+' kW';$('b-dur').textContent=hrs+' hrs';
+  let sys,fit;
+  if(kwh<=13.5){sys='Single-battery system';fit='1× Powerwall / FranklinWH'}
+  else if(kwh<=27){sys='Two-battery system';fit='2× batteries, stacked'}
+  else if(kwh<=45){sys='Multi-battery bank';fit='3+ batteries / EG4 rack'}
+  else{sys='Engineered storage bank';fit='Custom commercial design'}
+  $('b-sys').textContent=sys;$('b-fit').textContent=fit;
+}
+function calcROI(){
+  const kw=+$('r-kw').value,cpw=+$('r-cpw').value,bill=+$('r-bill').value;
+  $('r-kw-o').textContent=kw+' kW';$('r-cpw-o').textContent='$'+cpw.toFixed(2);$('r-bill-o').textContent='$'+bill;
+  const cost=kw*1000*cpw,net=cost*.7,prod=kw*1750,annSave=Math.min(bill*12,prod*.14);
+  const pay=net/annSave;
+  $('r-cost').textContent=fmt(cost);$('r-net').textContent=fmt(net);
+  $('r-prod').textContent=Math.round(prod).toLocaleString()+' kWh';
+  $('r-pay').textContent=pay.toFixed(1)+' yrs';
+  $('r-ben').textContent=fmt(annSave*25*1.35-net);
+}
+function calcEst(){
+  const t=document.querySelector('#x-type .on'),lo=+t.dataset.lo,hi=+t.dataset.hi;
+  const mult=+document.querySelector('#x-prop .on').dataset.mult;
+  const sc=+$('x-scope').value,scM=[0.8,1,1.35][sc];
+  $('x-scope-o').textContent=['Basic','Standard','Complex'][sc];
+  $('x-range').textContent=fmt(lo*mult*scM)+' – '+fmt(hi*mult*scM);
+  $('x-name').textContent=t.dataset.n+' • '+(mult>1?'Commercial':'Residential');
+}
+function calcAll(){calcEnergy();calcBattery();calcROI();calcEst()}
+document.querySelectorAll('#p-energy input,#p-battery input,#p-roi input,#p-est input').forEach(i=>i.addEventListener('input',calcAll));
+calcAll();
+
+// hero tag: entrance plays once, then hover = wiggle only
+const tagDate=document.getElementById('tagDate');
+if(tagDate){const n=new Date();tagDate.textContent=String(n.getMonth()+1).padStart(2,'0')+'/'+String(n.getDate()).padStart(2,'0')+'/'+String(n.getFullYear()).slice(-2)}
+const heroTag=document.querySelector('.hero-tag');
+if(heroTag)heroTag.addEventListener('animationend',e=>{if(e.animationName==='tagSwingIn')heroTag.classList.add('settled')});
+
+// ---------- form: send lead to GoHighLevel via Netlify function ----------
+const fv=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
+document.getElementById('gtForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type=submit]');
+  const data={name:fv('fName'),phone:fv('fPhone'),email:fv('fEmail'),zip:fv('fZip'),role:fv('fRole'),projectType:fv('fType'),message:fv('fMsg')};
+  const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='Sending…';
+  try{
+    const r=await fetch('https://helpful-capybara-91f180.netlify.app/.netlify/functions/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){document.getElementById('formStamp').classList.add('show');e.target.reset()}
+    else throw new Error(j.error||'send failed');
+  }catch(err){
+    alert('Sorry — your request could not be sent right now. Please call or text (877) GRN-PASS, or email greentagsupport@gmail.com.');
+  }finally{btn.disabled=false;btn.innerHTML=orig}
+});
+</script>
+<script>
+// svcCardClicks: make entire service cards clickable
+document.querySelectorAll('.svc').forEach(function(card){
+  var a = card.querySelector('a.svc-go');
+  if(!a) return;
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', function(e){
+    if(e.target.closest('a')) return; // real link clicks (incl. new-tab) behave normally
+    window.location.href = a.getAttribute('href');
+  });
+});
+</script>
+</body>
+</html>

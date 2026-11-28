@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tucson Service Area | GreenTag LLC — Home Services</title>
+<meta name="description" content="Solar, battery, EV charging and electrical services across the Tucson metro — Oro Valley, Marana, Sahuarita, Vail and beyond.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.page-hero{min-height:94svh;display:flex;flex-direction:column;justify-content:center;padding:150px 0 110px;position:relative;overflow:hidden}
+.page-hero .ph-bg{position:absolute;inset:0}
+.page-hero .ph-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:phZoom 9s ease-out forwards}
+@keyframes phZoom{to{transform:scale(1)}}
+.page-hero .ph-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,16,18,.94) 20%,rgba(13,16,18,.62) 55%,rgba(13,16,18,.28) 100%),linear-gradient(to top,var(--ink) 2%,transparent 45%)}
+.page-hero .wrap{position:relative;z-index:2}
+.page-hero h1{font-size:clamp(2.9rem,6.6vw,5.6rem);font-weight:900;line-height:1.02;max-width:960px;letter-spacing:-.01em}
+.page-hero .sub{margin-top:22px;font-size:1.15rem;max-width:620px}
+.ph-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+.ph-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px;z-index:2}
+.ph-scroll::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--green);animation:phDot 1.8s ease-in-out infinite}
+@keyframes phDot{0%,100%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}}
+.pg-section{padding:100px 0}
+.pg-prose{max-width:760px}
+.pg-prose p{margin-bottom:20px;font-size:1.05rem;line-height:1.75}
+.pg-prose.on-dark p{color:#B9C2B4}
+.light .pg-prose p{color:var(--gray-dark)}
+.pg-prose h3{font-size:1.5rem;font-weight:800;margin:38px 0 14px}
+.cta-band{padding:90px 0;text-align:center}
+.cta-band h2{margin-bottom:14px}
+.cta-band .btn{margin-top:28px}
+@media(max-width:860px){
+  .page-hero h1{max-width:100%}
+  .pg-section{padding:76px 0}
+}
+@media(max-width:640px){
+  .page-hero{min-height:82svh;padding:116px 0 70px;justify-content:flex-end}
+  .page-hero h1{font-size:clamp(2.15rem,9.2vw,2.9rem);line-height:1.06}
+  .page-hero .sub{font-size:1rem;margin-top:16px}
+  .ph-cta{margin-top:26px;gap:10px}
+  .ph-cta .btn{width:100%;justify-content:center;padding:16px 20px}
+  .ph-scroll{display:none}
+  .pg-section{padding:60px 0}
+  .pg-prose p{font-size:.98rem;line-height:1.7}
+  .pg-prose h3{font-size:1.28rem;margin:30px 0 12px}
+  .cta-band{padding:64px 0}
+  .page-hero .ph-bg::after{background:linear-gradient(160deg,rgba(13,16,18,.9) 30%,rgba(13,16,18,.55) 100%),linear-gradient(to top,var(--ink) 4%,transparent 55%)}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav-in">
+    <a href="index.html" class="logo" aria-label="GreenTag LLC home"><img class="logo-img" src="assets/images/GreentagLogo1Trans_8078f80f.webp" alt="GreenTag LLC — Home Services"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="dd"><a href="index.html#story">About</a>
+        <ul class="dd-menu">
+          <li><a href="story.html">The GreenTag Story</a></li>
+          <li><a href="standard.html">The GreenTag Standard</a></li>
+          <li><a href="how-it-works.html">How It Works</a></li>
+          <li><a href="projects.html">Featured Projects</a></li>
+        </ul>
+      </li>
+      <li class="dd dd-wide"><a href="index.html#services">Services</a>
+        <ul class="dd-menu">
+          <li><a href="electrical.html">Electrical Contracting</a></li>
+          <li><a href="solar.html">Solar Installation</a></li>
+          <li><a href="battery.html">Battery Backup Systems</a></li>
+          <li><a href="ev-charging.html">EV Charger Installation</a></li>
+          <li><a href="panel-upgrades.html">Electrical Panel Upgrades</a></li>
+          <li><a href="mini-splits.html">Mini-Splits</a></li>
+          <li><a href="roofing.html">Roofing</a></li>
+          <li><a href="detach-reset.html">Solar Detach &amp; Reset</a></li>
+          <li><a href="solar-repair.html">Solar Service &amp; Repair</a></li>
+          <li><a href="critter-guard.html">Critter Guard</a></li>
+          <li><a href="commercial.html">Commercial Energy Solutions</a></li>
+          <li><a href="maintenance.html">Operations &amp; Maintenance</a></li>
+        </ul>
+      </li>
+      <li class="dd"><a href="index.html#partners">Partners</a>
+        <ul class="dd-menu">
+          <li><a href="dealer-program.html">Sales Org / Dealer Program</a></li>
+          <li><a href="referral-partner.html">Referral Partner</a></li>
+          <li><a href="index.html#contact">Become a Partner</a></li>
+        </ul>
+      </li>
+      <li class="dd"><a href="service-areas.html">Service Areas</a>
+        <ul class="dd-menu">
+          <li><a href="service-areas.html">Arizona</a></li>
+          <li><a href="phoenix.html">Phoenix Metro</a></li>
+          <li><a href="tucson.html">Tucson</a></li>
+          <li><a href="illinois.html">Illinois<span class="soon">Soon</span></a></li>
+        </ul>
+      </li>
+      <li class="dd"><a href="index.html#calculators">Resources</a>
+        <ul class="dd-menu">
+          <li><a href="index.html#calculators">Energy Calculators</a></li>
+          <li><a href="projects.html">Project Gallery</a></li>
+          <li><a href="guides.html">Energy Guides</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html#contact" class="btn btn-g nav-cta">Get GreenTagged</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="m-menu" id="mmenu">
+  <a href="index.html">Home</a>
+  <div class="m-group"><button type="button">About</button>
+    <div class="m-sub"><a href="story.html">The GreenTag Story</a><a href="standard.html">The GreenTag Standard</a><a href="how-it-works.html">How It Works</a><a href="projects.html">Featured Projects</a></div></div>
+  <div class="m-group"><button type="button">Services</button>
+    <div class="m-sub"><a href="electrical.html">Electrical Contracting</a><a href="solar.html">Solar Installation</a><a href="battery.html">Battery Backup Systems</a><a href="ev-charging.html">EV Charger Installation</a><a href="panel-upgrades.html">Electrical Panel Upgrades</a><a href="mini-splits.html">Mini-Splits</a>
+      <a href="roofing.html">Roofing</a><a href="detach-reset.html">Solar Detach &amp; Reset</a><a href="solar-repair.html">Solar Service &amp; Repair</a><a href="critter-guard.html">Critter Guard</a><a href="commercial.html">Commercial Energy Solutions</a><a href="maintenance.html">Operations &amp; Maintenance</a></div></div>
+  <div class="m-group"><button type="button">Partners</button>
+    <div class="m-sub"><a href="dealer-program.html">Sales Org / Dealer Program</a>
+      <a href="referral-partner.html">Referral Partner</a><a href="index.html#contact">Become a Partner</a></div></div>
+  <div class="m-group"><button type="button">Service Areas</button>
+    <div class="m-sub"><a href="service-areas.html">Arizona</a><a href="phoenix.html">Phoenix Metro</a><a href="tucson.html">Tucson</a><a href="illinois.html">Illinois (Coming Soon)</a></div></div>
+  <div class="m-group"><button type="button">Resources</button>
+    <div class="m-sub"><a href="index.html#calculators">Energy Calculators</a><a href="projects.html">Project Gallery</a><a href="guides.html">Energy Guides</a><a href="faq.html">FAQ</a></div></div>
+  <a href="index.html#contact">Contact</a>
+  <a href="index.html#contact" class="btn btn-g" style="margin-top:20px">Get GreenTagged</a>
+</div>
+<header class="page-hero bp" id="top">
+  <div class="ph-bg"><img src="assets/images/greentag_edited_16_9deb71f3.png" alt="Tucson, Fully Covered" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="kicker rv">Service Areas — Tucson</div>
+    <h1 class="rv rv-d1">Tucson, Fully Covered</h1>
+    <p class="sub rv rv-d2" style="color:#B9C2B4">Full residential and commercial service across the Old Pueblo and surrounding communities.</p>
+    <div class="ph-cta rv rv-d3"><a href="index.html#contact" class="btn btn-g">Get GreenTagged <span class="arr">→</span></a><a href="tel:18774767277" class="btn btn-o">Call 877-GRN-PASS</a></div>
+  </div>
+  <div class="ph-scroll" aria-hidden="true"></div>
+</header>
+
+<section class="pg-section light bp-light">
+<div class="wrap">
+<div class="std-grid">
+<div>
+<div class="kicker rv">Tucson Metro</div>
+<h2 class="rv rv-d1">Southern Arizona, Same Standard</h2>
+<p class="sub rv rv-d2" style="margin-bottom:26px">Tucson’s sunshine rivals anywhere in the country, and TEP’s rate structure rewards a well-designed system. Our Tucson crews deliver the identical GreenTag standard.</p>
+<div class="std-list rv"><div class="std-item"><span class="box" style="background:var(--green);border-color:var(--green);color:#10250A">✓</span><div><h4>Tucson &amp; Surroundings</h4><p>Tucson, Oro Valley, Marana, Sahuarita, Green Valley, Vail and the greater metro.</p></div></div>
+<div class="std-item"><span class="box" style="background:var(--green);border-color:var(--green);color:#10250A">✓</span><div><h4>TEP Fluency</h4><p>Designs modeled around Tucson Electric Power’s rates and interconnection process for maximum value.</p></div></div>
+<div class="std-item"><span class="box" style="background:var(--green);border-color:var(--green);color:#10250A">✓</span><div><h4>Residential &amp; Commercial</h4><p>From foothills homes to commercial rooftops — full EPC capability in southern Arizona.</p></div></div>
+<div class="std-item"><span class="box" style="background:var(--green);border-color:var(--green);color:#10250A">✓</span><div><h4>Service &amp; Takeovers</h4><p>Orphaned system in Tucson? Our repair and O&amp;M teams cover the metro, whoever installed it.</p></div></div>
+<div class="std-item"><span class="box" style="background:var(--green);border-color:var(--green);color:#10250A">✓</span><div><h4>Desert-Proof Builds</h4><p>Heat, dust and monsoon engineering as standard — because Tucson summers test everything.</p></div></div></div>
+</div>
+<div class="std-photo rv"><span class="chip chip-ok ph-chip" style="background:rgba(13,16,18,.78);backdrop-filter:blur(6px)">Tucson Metro</span><img src="assets/images/greentag_edited_16_9deb71f3.png" alt="Tucson Metro" loading="lazy"></div>
+</div>
+</div>
+</section>
+<section class="pg-section bp">
+<div class="wrap pg-prose on-dark">
+<div class="kicker rv">Growing in the Old Pueblo</div>
+<h2 class="rv rv-d1">Your Tucson Project Starts Here</h2>
+<p class="rv" style="margin-top:22px">Whether it is a first solar consult, a battery for outage security, or a system another company abandoned, our Tucson team handles it end to end — evaluation, engineering, permits, install, inspection.</p><p class="rv">Call 877-GRN-PASS or use the form below, and a licensed professional serving Tucson will follow up with next steps.</p>
+</div>
+</section>
+
+<section class="cta-band bp">
+  <div class="wrap">
+    <div class="kicker rv" style="justify-content:center">Ready When You Are</div>
+    <h2 class="rv rv-d1">Let’s Get You Approved.</h2>
+    <p class="sub rv rv-d2" style="margin:0 auto">Tell us about your project — a licensed professional will follow up with clear next steps.</p>
+    <a href="index.html#contact" class="btn btn-g rv rv-d3">Get GreenTagged <span class="arr">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-about">
+        <a href="index.html" class="logo"><img class="logo-img" src="assets/images/GreentagLogo1Trans_8078f80f.webp" alt="GreenTag LLC — Home Services"></a>
+        <p>A licensed electrical and energy contractor delivering complete solutions from engineering through inspection — and standing behind the work long after.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="electrical.html">Electrical Contracting</a></li><li><a href="solar.html">Solar Installation</a></li><li><a href="roofing.html">Roofing</a></li><li><a href="battery.html">Battery Backup</a></li><li><a href="ev-charging.html">EV Charging</a></li><li><a href="commercial.html">Commercial Energy</a></li><li><a href="maintenance.html">Operations &amp; Maintenance</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="story.html">The GreenTag Story</a></li><li><a href="standard.html">The GreenTag Standard</a></li><li><a href="projects.html">Featured Projects</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+      </div>
+      <div>
+        <h4>Partners</h4>
+        <ul><li><a href="dealer-program.html">Dealer Program</a></li><li><a href="index.html#contact">Become a Partner</a></li><li><a href="index.html#calculators">Energy Calculators</a></li></ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 GreenTag LLC — Electrical Contracting. All rights reserved. AZ ROC # 367151</span>
+      <span class="ftet">First Time. Every Time.</span>
+    </div>
+  </div>
+</footer>
+<div class="sticky-cta"><a href="index.html#contact" class="btn btn-g">Get GreenTagged →</a></div>
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+const burger=document.getElementById('burger'),mmenu=document.getElementById('mmenu');
+burger.onclick=()=>{burger.classList.toggle('open');mmenu.classList.toggle('open');document.body.style.overflow=mmenu.classList.contains('open')?'hidden':''};
+mmenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{burger.classList.remove('open');mmenu.classList.remove('open');document.body.style.overflow=''});
+mmenu.querySelectorAll('.m-group>button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
