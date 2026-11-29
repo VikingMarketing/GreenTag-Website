@@ -1286,18 +1286,20 @@ if(tagDate){const n=new Date();tagDate.textContent=String(n.getMonth()+1).padSta
 const heroTag=document.querySelector('.hero-tag');
 if(heroTag)heroTag.addEventListener('animationend',e=>{if(e.animationName==='tagSwingIn')heroTag.classList.add('settled')});
 
-// ---------- form: send lead to GoHighLevel via Netlify function ----------
+// ---------- form: send lead to GoHighLevel via inbound webhook workflow ----------
+const GHL_HOOK='https://services.leadconnectorhq.com/hooks/N48ObZEMnupSxtm2YNbE/webhook-trigger/20c125a8-49c2-4f59-a1bb-1669eae0ff98';
 const fv=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
 document.getElementById('gtForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=e.target.querySelector('button[type=submit]');
-  const data={name:fv('fName'),phone:fv('fPhone'),email:fv('fEmail'),zip:fv('fZip'),role:fv('fRole'),projectType:fv('fType'),message:fv('fMsg')};
+  const name=fv('fName');const parts=name.split(/\s+/).filter(Boolean);
+  const dash=v=>v||'-';
+  const data={name,firstName:parts[0]||'',lastName:parts.slice(1).join(' '),phone:fv('fPhone'),email:fv('fEmail'),zip:dash(fv('fZip')),role:dash(fv('fRole')),projectType:dash(fv('fType')),message:dash(fv('fMsg')),source:'Website Form GT-01'};
   const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='Sending…';
   try{
-    const r=await fetch('https://helpful-capybara-91f180.netlify.app/.netlify/functions/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    const j=await r.json().catch(()=>({}));
-    if(r.ok&&j.ok){document.getElementById('formStamp').classList.add('show');e.target.reset()}
-    else throw new Error(j.error||'send failed');
+    const r=await fetch(GHL_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(r.ok){document.getElementById('formStamp').classList.add('show');e.target.reset()}
+    else throw new Error('send failed');
   }catch(err){
     alert('Sorry — your request could not be sent right now. Please call or text (877) GRN-PASS, or email greentagsupport@gmail.com.');
   }finally{btn.disabled=false;btn.innerHTML=orig}
