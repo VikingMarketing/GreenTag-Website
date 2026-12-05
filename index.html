@@ -352,6 +352,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .f-field label{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-dark);margin-bottom:7px}
 .f-field input,.f-field select,.f-field textarea{width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--paper);font-family:var(--body);font-size:.95rem;color:var(--ink);outline:none;transition:border-color .2s}
 .f-field input:focus,.f-field select:focus,.f-field textarea:focus{border-color:var(--green)}
+.f-err{display:none;margin-top:6px;font-size:.82rem;line-height:1.35;color:#8E3B12}
+.f-field.is-bad .f-err{display:block}
+.f-field.is-bad input,.f-field.is-bad textarea{border-color:#C2562A}
+.f-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .form-card .btn{width:100%;margin-top:8px}
 .form-stamp{position:absolute;inset:0;background:rgba(255,255,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:5}
 .form-stamp.show{opacity:1;pointer-events:auto}
@@ -1087,22 +1091,23 @@ footer{background:#0B0E10;border-top:1px solid var(--line);padding:70px 0 36px}
           <span class="fh-t">Project Request — Form GT-01</span>
           <span class="chip chip-plan">Planning</span>
         </div>
-        <form id="gtForm">
+        <form id="gtForm" novalidate>
           <div class="f-row">
-            <div class="f-field"><label>Full Name</label><input type="text" id="fName" name="name" required placeholder="Jane Rivera"></div>
-            <div class="f-field"><label>Phone</label><input type="tel" id="fPhone" name="phone" required placeholder="(602) 555-0100"></div>
+            <div class="f-field"><label for="fName">Full Name</label><input type="text" id="fName" name="name" required autocomplete="name" placeholder="Jane Rivera"><p class="f-err" id="errName" role="alert"></p></div>
+            <div class="f-field"><label for="fPhone">Phone</label><input type="tel" id="fPhone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="(602) 555-0100"><p class="f-err" id="errPhone" role="alert"></p></div>
           </div>
           <div class="f-row">
-            <div class="f-field"><label>Email</label><input type="email" id="fEmail" name="email" required placeholder="jane@email.com"></div>
-            <div class="f-field"><label>ZIP Code</label><input type="text" id="fZip" name="zip" placeholder="85004"></div>
+            <div class="f-field"><label for="fEmail">Email</label><input type="email" id="fEmail" name="email" required autocomplete="email" placeholder="jane@email.com"><p class="f-err" id="errEmail" role="alert"></p></div>
+            <div class="f-field"><label for="fZip">ZIP Code</label><input type="text" id="fZip" name="zip" required autocomplete="postal-code" inputmode="numeric" maxlength="10" placeholder="85004"><p class="f-err" id="errZip" role="alert"></p></div>
           </div>
           <div class="f-row">
-            <div class="f-field"><label>I am a…</label>
+            <div class="f-field"><label for="fRole">I am a…</label>
               <select id="fRole" name="role"><option>Homeowner</option><option>Business Owner</option><option>Roofing Contractor</option><option>Sales Organization / Partner</option><option>Referral Partner</option></select></div>
-            <div class="f-field"><label>Project Type</label>
+            <div class="f-field"><label for="fType">Project Type</label>
               <select id="fType" name="projectType"><option>Not sure — help me decide</option><option>Electrical Services</option><option>Solar Installation</option><option>Battery Backup</option><option>EV Charger</option><option>Panel Upgrade</option><option>Solar Detach &amp; Reset</option><option>Commercial Energy</option><option>Service &amp; Repair</option></select></div>
           </div>
-          <div class="f-field"><label>Tell Us About Your Project</label><textarea id="fMsg" name="message" rows="3" placeholder="What are you trying to accomplish?"></textarea></div>
+          <div class="f-field"><label for="fMsg">Tell Us About Your Project</label><textarea id="fMsg" name="message" rows="3" required placeholder="What are you trying to accomplish?"></textarea><p class="f-err" id="errMsg" role="alert"></p></div>
+          <div class="f-hp" aria-hidden="true"><label for="fHp">Website</label><input type="text" id="fHp" name="gt_hp" tabindex="-1" autocomplete="off"></div>
           <button type="submit" class="btn btn-g">Get GreenTagged <span class="arr">→</span></button>
         </form>
         <div class="form-stamp" id="formStamp">
@@ -1289,16 +1294,46 @@ if(heroTag)heroTag.addEventListener('animationend',e=>{if(e.animationName==='tag
 // ---------- form: send lead to GoHighLevel via inbound webhook workflow ----------
 const GHL_HOOK='https://services.leadconnectorhq.com/hooks/N48ObZEMnupSxtm2YNbE/webhook-trigger/20c125a8-49c2-4f59-a1bb-1669eae0ff98';
 const fv=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
-document.getElementById('gtForm').addEventListener('submit',async e=>{
+const gtOpened=Date.now();
+const gtForm=document.getElementById('gtForm');
+function phoneDigits(raw){let d=String(raw||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d}
+// NANP NPA/NXX: first digit 2-9, not N11. 990-999 are reserved for plan expansion (992). 555, 950, and 988 are not area codes.
+function phoneOk(raw){
+  const d=phoneDigits(raw);if(d.length!==10)return false;
+  const npa=d.slice(0,3),nxx=d.slice(3,6);
+  const part=s=>/^[2-9]\d{2}$/.test(s)&&!(s[1]==='1'&&s[2]==='1');
+  if(!part(npa)||!part(nxx))return false;
+  if(npa[0]==='9'&&npa[1]==='9')return false;
+  if(npa==='555'||npa==='950'||npa==='988')return false;
+  return true;
+}
+function zipOk(z){return /^\d{5}(?:-\d{4})?$/.test(z)}
+function msgOk(m){return m.length>=20&&/\s/.test(m)}
+function emailOk(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}
+function setErr(id,msg){const field=document.getElementById(id).closest('.f-field');const err=field.querySelector('.f-err');field.classList.toggle('is-bad',!!msg);if(err)err.textContent=msg||'';return !msg}
+function clearErrs(){['fName','fPhone','fEmail','fZip','fMsg'].forEach(id=>setErr(id,''))}
+['fName','fPhone','fEmail','fZip','fMsg'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>setErr(id,''))});
+function showReceived(){clearErrs();document.getElementById('formStamp').classList.add('show');gtForm.reset()}
+gtForm.addEventListener('submit',async e=>{
   e.preventDefault();
-  const btn=e.target.querySelector('button[type=submit]');
-  const name=fv('fName');const parts=name.split(/\s+/).filter(Boolean);
+  if(fv('fHp')||Date.now()-gtOpened<3000){showReceived();return}
+  const name=fv('fName'),phone=fv('fPhone'),email=fv('fEmail'),zip=fv('fZip'),message=fv('fMsg');
+  const ok=[
+    setErr('fName',name?'':'Please enter your name.'),
+    setErr('fPhone',phoneOk(phone)?'':'Enter a 10-digit US phone number, including a valid area code.'),
+    setErr('fEmail',emailOk(email)?'':'Enter a valid email address.'),
+    setErr('fZip',zipOk(zip)?'':'Enter a 5-digit ZIP code.'),
+    setErr('fMsg',msgOk(message)?'':'Please tell us a bit more about your project — a sentence or two helps us prepare.')
+  ];
+  if(ok.some(v=>!v)){const bad=gtForm.querySelector('.is-bad input, .is-bad textarea');if(bad)bad.focus();return}
+  const parts=name.split(/\s+/).filter(Boolean);
   const dash=v=>v||'-';
-  const data={name,firstName:parts[0]||'',lastName:parts.slice(1).join(' '),phone:fv('fPhone'),email:fv('fEmail'),zip:dash(fv('fZip')),role:dash(fv('fRole')),projectType:dash(fv('fType')),message:dash(fv('fMsg')),source:'Website Form GT-01'};
+  const data={name,firstName:parts[0]||'',lastName:parts.slice(1).join(' '),phone,email,zip:dash(zip),role:dash(fv('fRole')),projectType:dash(fv('fType')),message:dash(message),source:'Website Form GT-01'};
+  const btn=e.target.querySelector('button[type=submit]');
   const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='Sending…';
   try{
     const r=await fetch(GHL_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-    if(r.ok){document.getElementById('formStamp').classList.add('show');e.target.reset()}
+    if(r.ok)showReceived();
     else throw new Error('send failed');
   }catch(err){
     alert('Sorry — your request could not be sent right now. Please call or text (877) GRN-PASS, or email greentagsupport@gmail.com.');
