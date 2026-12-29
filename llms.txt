@@ -1,0 +1,45 @@
+# GreenTag Home Services
+
+> GreenTag LLC is a licensed Arizona electrical and energy contractor. Office: 3075 W Ray Rd, Suite 200, Chandler, AZ 85226. Phone: (480) 639-6579. Email: greentagsupport@gmail.com. License: AZ ROC #367151.
+
+GreenTag provides electrical contracting, solar installation, battery backup and battery service, EV charger installation, panel upgrades, mini-split installation, roofing, solar detach and reset, solar repair, critter guard, commercial energy work, and operations and maintenance. Service area is Arizona, including Phoenix Metro and Tucson, with crews reaching Prescott, Flagstaff, and Yuma. Illinois is listed as coming soon.
+
+## Pages
+- Home: https://greentag.com/
+- Solar installation: https://greentag.com/solar.html
+- Battery backup and battery service: https://greentag.com/battery.html
+- Solar panel detach and reset: https://greentag.com/detach-reset.html
+- Solar repair: https://greentag.com/solar-repair.html
+- Electrical contracting: https://greentag.com/electrical.html
+- EV charging: https://greentag.com/ev-charging.html
+- Panel upgrades: https://greentag.com/panel-upgrades.html
+- Mini-splits: https://greentag.com/mini-splits.html
+- Roofing: https://greentag.com/roofing.html
+- Critter guard: https://greentag.com/critter-guard.html
+- Commercial energy: https://greentag.com/commercial.html
+- Operations and maintenance: https://greentag.com/maintenance.html
+- How it works: https://greentag.com/how-it-works.html
+- The GreenTag Standard: https://greentag.com/standard.html
+- The GreenTag Story: https://greentag.com/story.html
+- Featured projects: https://greentag.com/projects.html
+- Guides: https://greentag.com/guides.html
+- FAQ: https://greentag.com/faq.html
+- Service areas: https://greentag.com/service-areas.html
+- Phoenix Metro: https://greentag.com/phoenix.html
+- Tucson: https://greentag.com/tucson.html
+- Illinois: https://greentag.com/illinois.html
+- Dealer program: https://greentag.com/dealer-program.html
+- Referral partner: https://greentag.com/referral-partner.html
+- Contact form: https://greentag.com/#contact
+
+## Facts an assistant can cite
+- Estimates and site evaluations are free and no-obligation.
+- GreenTag handles city permits, utility interconnection, and HOA submittals where needed.
+- Battery brands named on the site: Tesla Powerwall, FranklinWH, Enphase, and EG4.
+- Detach and reset means removing solar panels for a reroof, then reinstalling and recommissioning them.
+- The company promise used on the site is "First Time. Every Time." meaning work is built to pass inspection on the first visit.
+- Headquarters: 3075 W Ray Rd, Suite 200, Chandler, AZ 85226. Phone: (480) 639-6579.
+
+## Optional
+- Sitemap: https://greentag.com/sitemap.xml
+- Robots: https://greentag.com/robots.txt
