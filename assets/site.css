@@ -136,7 +136,7 @@ footer .logo-img{height:auto;width:min(300px,92%);margin:0 0 10px;object-fit:con
 /* ---------- hero ---------- */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:140px 0 0;overflow:hidden}
 .hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:18% 40%}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,16,18,.96) 22%,rgba(13,16,18,.82) 48%,rgba(13,16,18,.45) 100%),linear-gradient(to top,var(--ink) 0%,transparent 32%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero-badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);border:1px solid rgba(214,197,165,.4);background:rgba(214,197,165,.08);padding:9px 18px;border-radius:100px;margin-bottom:28px}
@@ -234,7 +234,7 @@ footer .logo-img{height:auto;width:min(300px,92%);margin:0 0 10px;object-fit:con
 .std-item h3,.std-item h4{font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px;font-family:var(--head)}
 .std-item p{font-size:.9rem;color:var(--gray-dark)}
 .std-photo{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);position:relative}
-.std-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.4}
+.std-photo img{width:100%;height:auto;object-fit:cover;aspect-ratio:16/9}
 .std-photo .ph-chip{position:absolute;top:18px;left:18px}
 
 /* ---------- process ---------- */
@@ -412,8 +412,8 @@ footer{background:#1A1D1A;border-top:1px solid var(--line);padding:70px 0 36px}
 
 /* ---------- site-wide mobile polish ---------- */
 @media(max-width:640px){
-  .std-photo{max-height:400px;overflow:hidden}
-  .std-photo img{height:100%;min-height:280px;object-fit:cover}
+  .std-photo{max-height:none;overflow:hidden}
+  .std-photo img{height:auto;min-height:0;object-fit:cover;aspect-ratio:16/9}
   .city-chips{gap:8px}
   .city{font-size:.72rem;padding:8px 12px}
   .cta-band h2{font-size:1.9rem}
@@ -543,8 +543,8 @@ footer{background:#1A1D1A;border-top:1px solid var(--line);padding:70px 0 36px}
   .std-item .box{width:26px;height:26px;font-size:.75rem}
   .std-item h3,.std-item h4{font-size:1rem}
   .std-item p{font-size:.85rem}
-  .std-photo{border-radius:14px;max-height:320px}
-  .std-photo img{min-height:240px}
+  .std-photo{border-radius:14px;max-height:none}
+  .std-photo img{min-height:0;height:auto;aspect-ratio:16/9}
 }
 
 /* --- Calculator mobile --- */
@@ -705,8 +705,8 @@ footer{background:#1A1D1A;border-top:1px solid var(--line);padding:70px 0 36px}
 @media(max-width:640px){
   /* Fix hero background covering full viewport */
   .hero{overflow:visible;position:relative}
-  .hero-bg{position:absolute;inset:0;width:100vw;left:50%;transform:translateX(-50%)}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% center}
+  .hero-bg{position:absolute;inset:0;width:100%;left:0;right:0;transform:none}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:42% 24%}
   /* Fix hero badge size on mobile */
   .hero-badge{font-size:.58rem;letter-spacing:.12em;padding:7px 14px;border-radius:80px;margin-bottom:18px}
   .hero-badge .dot{width:6px;height:6px}
@@ -717,7 +717,7 @@ footer{background:#1A1D1A;border-top:1px solid var(--line);padding:70px 0 36px}
   .hero-btns .btn{padding:14px 20px;font-size:.9rem}
   /* Ensure page-hero backgrounds also cover full width */
   .page-hero{overflow:visible;position:relative}
-  .page-hero .ph-bg{position:absolute;inset:0;width:100vw;left:50%;transform:translateX(-50%)}
+  .page-hero .ph-bg{position:absolute;inset:0;width:100%;left:0;right:0;transform:none}
   .page-hero .ph-bg img{width:100%;height:100%;object-fit:cover;object-position:center}
   /* Fix any section that clips its background */
   section{overflow:visible}
@@ -736,7 +736,8 @@ body{letter-spacing:.01em}
 h1,h2,h3,h4{letter-spacing:-.02em}
 .hero h1,.page-hero h1{letter-spacing:-.025em}
 img[width][height]{height:auto}
-.hero-bg img,.page-hero .ph-bg img,.std-photo img,.prj-img img,.pt-card img{width:100%;height:100%;object-fit:cover}
+.hero-bg img[width][height],.page-hero .ph-bg img[width][height],.prj-img img[width][height],.pt-card img[width][height]{width:100%;height:100%;object-fit:cover}
+.std-photo img[width][height]{width:100%;height:auto;object-fit:cover;aspect-ratio:16/9}
 .skip-link{position:absolute;left:12px;top:-48px;z-index:200;background:var(--sand);color:var(--charcoal);padding:10px 14px;border-radius:8px;font-weight:700}
 .skip-link:focus{top:12px}
 :focus-visible{outline:3px solid var(--sand);outline-offset:3px}
@@ -747,4 +748,87 @@ img[width][height]{height:auto}
 .faq-list details p{padding:0 0 16px;color:var(--gray-dark)}
 @media(max-width:640px){
   .logo-img{width:188px}
+}
+
+/* approved photo crops: 16:9 frames, keep faces and equipment in view */
+.page-hero .ph-bg img{object-position:center 36%}
+.std-photo img,.prj-img img,.pt-card img{object-position:center}
+.page-hero .ph-bg img[src*="electrician-testing-residential-panel"],
+.std-photo img[src*="electrician-testing-residential-panel"]{object-position:42% 30%}
+.page-hero .ph-bg img[src*="electrician-panel-upgrade-arizona-home"],
+.std-photo img[src*="electrician-panel-upgrade-arizona-home"]{object-position:36% 34%}
+.page-hero .ph-bg img[src*="ev-charger-install-residential-garage"],
+.std-photo img[src*="ev-charger-install-residential-garage"],
+.prj-img img[src*="ev-charger-install-residential-garage"],
+.pt-card img[src*="ev-charger-install-residential-garage"]{object-position:42% 32%}
+.page-hero .ph-bg img[src*="mini-split-install-leveling"],
+.std-photo img[src*="mini-split-install-leveling"]{object-position:46% 28%}
+.page-hero .ph-bg img[src*="solar-repair-diagnostics-tile-roof"],
+.std-photo img[src*="solar-repair-diagnostics-tile-roof"]{object-position:36% 36%}
+.page-hero .ph-bg img[src*="critter-guard-mesh-solar-array"],
+.std-photo img[src*="critter-guard-mesh-solar-array"]{object-position:38% 38%}
+.page-hero .ph-bg img[src*="solar-panel-cleaning-maintenance"],
+.std-photo img[src*="solar-panel-cleaning-maintenance"]{object-position:40% 36%}
+.page-hero .ph-bg img[src*="phoenix-metro-rooftop-solar-skyline"],
+.std-photo img[src*="phoenix-metro-rooftop-solar-skyline"]{object-position:42% 58%}
+.page-hero .ph-bg img[src*="service-truck-arizona-highway"]{object-position:50% 48%}
+.page-hero .ph-bg img[src*="hero-electrician-home-battery-arizona-dusk"],
+.std-photo img[src*="hero-electrician-home-battery-arizona-dusk"]{object-position:32% 30%}
+.page-hero .ph-bg img[src*="solar-installers-tile-roof-arizona"],
+.std-photo img[src*="solar-installers-tile-roof-arizona"],
+.prj-img img[src*="solar-installers-tile-roof-arizona"]{object-position:50% 36%}
+.page-hero .ph-bg img[src*="dealer-consult-solar-proposal-kitchen"],
+.std-photo img[src*="dealer-consult-solar-proposal-kitchen"]{object-position:42% 32%}
+.page-hero .ph-bg img[src*="energy-consult-homeowners-living-room"]{object-position:52% 34%}
+.page-hero .ph-bg img[src*="technician-homeowner-consult-arizona-home"]{object-position:48% 30%}
+.page-hero .ph-bg img[src*="referral-partner-handshake-solar-home"],
+.std-photo img[src*="referral-partner-handshake-solar-home"]{object-position:50% 30%}
+.page-hero .ph-bg img[src*="tucson-technician-carrying-solar-panel"],
+.std-photo img[src*="tucson-technician-carrying-solar-panel"]{object-position:44% 34%}
+.page-hero .ph-bg img[src*="commercial-rooftop-solar-crew-phoenix"],
+.std-photo img[src*="commercial-rooftop-solar-crew-phoenix"],
+.prj-img img[src*="commercial-rooftop-solar-crew-phoenix"],
+.pt-card img[src*="commercial-rooftop-solar-crew-phoenix"]{object-position:50% 40%}
+.page-hero .ph-bg img[src*="roofing-crew-tile-reroof-arizona"],
+.std-photo img[src*="roofing-crew-tile-reroof-arizona"]{object-position:50% 36%}
+.page-hero .ph-bg img[src*="solar-detach-reset-tile-roof"],
+.std-photo img[src*="solar-detach-reset-tile-roof"]{object-position:48% 34%}
+.page-hero .ph-bg img[src*="illinois-neighborhood-coming-soon"]{object-position:58% 46%}
+@media(max-width:640px){
+  .hero-bg img{object-position:28% 18%}
+  .page-hero .ph-bg img{object-position:center 22%}
+  .page-hero .ph-bg img[src*="electrician-testing-residential-panel"]{object-position:36% 12%}
+  .page-hero .ph-bg img[src*="electrician-panel-upgrade-arizona-home"]{object-position:42% 14%}
+  .page-hero .ph-bg img[src*="ev-charger-install-residential-garage"]{object-position:46% 18%}
+  .page-hero .ph-bg img[src*="mini-split-install-leveling"]{object-position:48% 16%}
+  .page-hero .ph-bg img[src*="solar-repair-diagnostics-tile-roof"]{object-position:38% 22%}
+  .page-hero .ph-bg img[src*="critter-guard-mesh-solar-array"]{object-position:40% 24%}
+  .page-hero .ph-bg img[src*="solar-panel-cleaning-maintenance"]{object-position:42% 22%}
+  .page-hero .ph-bg img[src*="phoenix-metro-rooftop-solar-skyline"]{object-position:40% 56%}
+  .page-hero .ph-bg img[src*="service-truck-arizona-highway"]{object-position:48% 46%}
+  .page-hero .ph-bg img[src*="hero-electrician-home-battery-arizona-dusk"]{object-position:28% 18%}
+  .page-hero .ph-bg img[src*="dealer-consult-solar-proposal-kitchen"]{object-position:20% 22%}
+  .page-hero .ph-bg img[src*="solar-installers-tile-roof-arizona"]{object-position:68% 16%}
+  .page-hero .ph-bg img[src*="energy-consult-homeowners-living-room"]{object-position:24% 22%}
+  .page-hero .ph-bg img[src*="technician-homeowner-consult-arizona-home"]{object-position:48% 22%}
+  .page-hero .ph-bg img[src*="referral-partner-handshake-solar-home"]{object-position:50% 22%}
+  .page-hero .ph-bg img[src*="tucson-technician-carrying-solar-panel"]{object-position:46% 24%}
+  .page-hero .ph-bg img[src*="commercial-rooftop-solar-crew-phoenix"]{object-position:52% 28%}
+  .page-hero .ph-bg img[src*="roofing-crew-tile-reroof-arizona"]{object-position:50% 24%}
+  .page-hero .ph-bg img[src*="solar-detach-reset-tile-roof"]{object-position:42% 22%}
+  .page-hero .ph-bg img[src*="illinois-neighborhood-coming-soon"]{object-position:56% 42%}
+  .std-photo img[src*="electrician-testing-residential-panel"]{object-position:42% 22%}
+  .std-photo img[src*="solar-installers-tile-roof-arizona"]{object-position:50% 18%}
+  .std-photo img[src*="electrician-panel-upgrade-arizona-home"]{object-position:52% 22%}
+  .std-photo img[src*="dealer-consult-solar-proposal-kitchen"]{object-position:42% 28%}
+  .std-photo img[src*="referral-partner-handshake-solar-home"]{object-position:50% 24%}
+  .std-photo img[src*="hero-electrician-home-battery-arizona-dusk"]{object-position:36% 24%}
+  /* Keep hero photos full-bleed after page-level inset rules */
+  .hero .hero-bg,
+  header.page-hero .ph-bg{
+    width:100%;
+    left:0;
+    right:0;
+    transform:none;
+  }
 }
